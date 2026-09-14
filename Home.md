@@ -1,9 +1,10 @@
 # Caelestis
 
-Caelestis helps people make Wplace art together. It puts the template, the next pixels to paint,
-and shared progress in the same place.
+Caelestis is a userscript for Wplace. It displays image templates over the map and includes tools
+for placement, overlay appearance, and colour work. A Caelestis server stores shared templates and
+progress. Its dashboard reads that server data in a browser.
 
-## Pick a path
+## Start here
 
 | You are here to… | Start here |
 | --- | --- |
@@ -12,16 +13,14 @@ and shared progress in the same place.
 | Run a template server | [Self-hosting](Self-hosting) |
 | Help develop Caelestis | [Contributing](Contributing) |
 
-## What Caelestis does
+## Parts of Caelestis
 
-- Keeps local templates, shared server templates, and Wplace-native templates easy to find.
-- Shows the overlay, missing pixels, mismatches, and selected-colour work over the map.
-- Lets a group share progress, presence, favourites, and region claims through a template server.
-- Gives server-backed templates a dashboard with progress, contributions, pace, history, and
-  timelapses.
+- The userscript runs in Wplace. It manages templates and displays the overlay and paint markers.
+- The server stores shared templates, progress, presence, favourites, and region claims.
+- The dashboard displays server templates, contributions, pace, history, and timelapses.
 
-The userscript works without a server for local templates. Add a server when the project needs a
-shared library or shared progress.
+The userscript works without a server for local templates. Connect a server for a shared template
+library or shared progress.
 
 ## Project links
 

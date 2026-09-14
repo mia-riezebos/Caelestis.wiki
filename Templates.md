@@ -1,7 +1,7 @@
 # Templates
 
-Templates are the source image, its position on Wplace, and the way you organise it. A local
-template stays in this browser. A server template is available to people connected to that server.
+Each template has a source image, a position on Wplace, and organisation metadata. Local templates
+stay in this browser. Server templates are available to people connected to that server.
 
 ## Import and export
 
@@ -20,7 +20,7 @@ Place a template where the artwork belongs, then use the overlay controls to fin
 rotation, pixel size, rounding, opacity, and visible colours. Those controls never rewrite the
 original file. Read [Overlay and painting](Overlay-and-painting) for the visual controls.
 
-## Keep the library useful
+## Organise templates
 
 - Create nested folders and drag rows to the order that makes sense to the group.
 - Rename folders and templates in place.
@@ -35,10 +35,10 @@ progress pane. Switching views changes no template data.
 
 ## Native Wplace templates
 
-Caelestis recognises Wplace's personal templates and can preserve their folders, appearance, and
-artwork history. It also works with Wplace alliance templates. Caelestis keeps its local and server
-stores beside those native stores rather than replacing them, so an alliance does not inherit native
-storage limits for all of its Caelestis work.
+Caelestis reads Wplace personal templates and preserves their folders, appearance, and artwork
+history. It also works with Wplace alliance templates. Local and server stores remain separate from
+those native stores. An alliance can therefore use Caelestis storage without inheriting Wplace's
+native storage limits.
 
 ## Template states
 

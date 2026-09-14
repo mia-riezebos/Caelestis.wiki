@@ -1,7 +1,7 @@
 # Progress and collaboration
 
-Server templates give the group a shared picture of what is correct, missing, or mismatched. Local
-templates can still guide painting, but they do not create a shared progress record on their own.
+Server templates record which pixels are correct, missing, or mismatched. Local templates can guide
+painting, but they do not create a shared progress record.
 
 ## Read progress
 
@@ -38,7 +38,7 @@ The drawer lists people near the part of the map you are viewing. Its total can 
 on the same server who are not nearby. Use the rail or Settings to hide everyone, only viewports, or
 only claims.
 
-## Draw a real region claim
+## Draw a region claim
 
 Open claim mode from the rail or its shortcut. It is a map editor with selection, direct selection,
 lasso, pen, pencil, paintbrush, eraser, rectangle, ellipse, and hand tools. Hold or right-click a

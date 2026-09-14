@@ -1,35 +1,34 @@
 # Getting started
 
-You can place a local template in a few minutes. A template server is optional until you want to
-share a library or progress with other people.
+Use a local template without a server. Connect a server when you need shared templates or progress.
 
 ## Install the userscript
 
-1. Install a userscript manager. [Violentmonkey](https://violentmonkey.github.io/) is a good choice.
+1. Install a userscript manager, such as [Violentmonkey](https://violentmonkey.github.io/).
 2. Open the [stable Caelestis installer](https://github.com/mia-riezebos/Caelestis/releases/latest/download/caelestis.user.js).
 3. Let the manager install the script, then open [Wplace](https://wplace.live).
 
-Caelestis adds controls beside Wplace's map controls. Open the Caelestis panel to see the template
-library and its settings.
+Caelestis adds controls beside Wplace's map controls. Open its panel for the template library and
+settings.
 
-## Place your first template
+## Place a template
 
 1. Import a PNG, Blue Marble export, or native `.wplace` file.
 2. Put the template at the part of the map you want to paint.
 3. Adjust the overlay until its pixels line up with the map.
-4. Pick a Wplace colour, then use the template palette or shortcut help to find remaining pixels.
+4. Pick a Wplace colour. Use the template palette or shortcut reference to find remaining pixels.
 
 The [template guide](Templates) covers formats, placement, organisation, and exports. The
 [overlay and painting guide](Overlay-and-painting) covers the controls you will use while painting.
 
-## Join a shared project
+## Connect a server
 
 Open **Settings** in the Caelestis panel. Add the server address and enter an access token if the
 server requires one. The userscript normally adds `/backend` when you give it a site origin. A
 server owner can give you the complete endpoint instead.
 
-Shared templates appear alongside local templates. Progress, contributions, timelapses, painters,
-and region claims come from the server. Your local templates stay in your browser.
+Shared templates appear beside local templates. The server provides progress, contributions,
+timelapses, painters, and region claims. Local templates stay in the browser.
 
 ## Open the dashboard
 

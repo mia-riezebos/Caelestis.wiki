@@ -1,7 +1,7 @@
 # Self-hosting
 
-Run a Caelestis server when your group needs a shared template library, shared progress, and a
-dashboard under your own control. The quickest supported start is Docker Compose.
+Run a Caelestis server for shared templates, shared progress, and a dashboard. Docker Compose is the
+supported starting point.
 
 ## Choose the storage pair
 
@@ -37,7 +37,7 @@ http://localhost:3000/backend with a token from this server.
 Use **docker compose down** to stop the stack without deleting data. The **--volumes** option removes
 the database and object volumes. Do not run it unless you intend to erase the server.
 
-## Pick a production shape
+## Choose a production setup
 
 - Keep the default SQLite and filesystem pair for one small server on reliable local storage.
 - Use PostgreSQL or CNPG for managed database failover. Use a direct connection or session pooling,

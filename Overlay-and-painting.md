@@ -1,9 +1,9 @@
 # Overlay and painting
 
-The overlay makes a template readable over Wplace without converting it into a second image. Tune it
-for the map you are looking at, then use it to find real paint work.
+Caelestis renders a template over Wplace without changing its source image. Configure the overlay,
+then use it to find paint work.
 
-## Make the overlay readable
+## Configure the overlay
 
 Each template can have its own appearance. The appearance panel controls:
 
@@ -17,7 +17,7 @@ Each template can have its own appearance. The appearance panel controls:
 The map rail also gives you quick controls for the focused template. Use the template display menu
 when you need a compact view of its appearance or lifecycle controls.
 
-## Pick a colour and find its work
+## Find work by colour
 
 Choose a colour in Wplace. Caelestis shows its remaining work in the palette and can fly to the
 nearest unfinished pixel for that colour. You can cycle unfinished colours, open or commit a paint

@@ -1,7 +1,7 @@
 # Contributing
 
-Caelestis works best when each issue and pull request has one clear job. Search existing work first.
-Open an issue before starting a larger change, so people can agree on its behaviour and scope.
+Give each issue and pull request one clear job. Search existing work first. Open an issue before a
+larger change so people can agree on its behaviour and scope.
 
 ## Set up a checkout
 

@@ -12,9 +12,9 @@ not a mockup.
 Keep the existing README hero video above these captures. Put each image directly below the matching
 README workflow heading:
 
-1. Template library and overlay after **Keep templates where you need them**.
-2. Colour-work GIF after **Know what to paint next**.
-3. Dashboard screenshot after **See the project move**.
+1. Template library and overlay after **Templates**.
+2. Colour-work GIF after **Painting**.
+3. Dashboard screenshot after **Shared projects**.
 
 Use ordinary repository assets or GitHub-hosted attachments with stable URLs. Check every image at the
 rendered README width before publishing.
