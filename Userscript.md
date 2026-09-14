@@ -15,6 +15,8 @@ The panel holds the template library, settings, appearance controls, filters, an
 The map rail offers quick controls for the current template, colour work, mismatch markers, other
 painters, and claims.
 
+![The display menu for a placed template, over the Wplace map.](images/overlay/template-display-menu.png)
+
 ## Pages by task
 
 | Need | Guide |
@@ -32,6 +34,8 @@ Caelestis also reads Wplace's personal and alliance template stores, while keepi
 and server data separate. This lets you work with native Wplace templates without giving up the
 organisation tools here.
 
+![The template tree with its sort menu open.](images/templates/sort-and-filter.png)
+
 ## Data sharing
 
 `Report my activity` and `Share tiles` are separate settings. When enabled, they send data only for
@@ -39,3 +43,5 @@ areas covered by server templates, and only to the server that provides those te
 another choice. It shares your viewport and drafts only while the tab is open.
 
 See [Settings and shortcuts](Settings-and-shortcuts) before changing any of those choices.
+
+![The sharing controls in Caelestis Settings.](images/settings/sharing.png)

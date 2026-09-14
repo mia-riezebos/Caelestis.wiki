@@ -22,6 +22,8 @@ reinstall the server until the narrow check fails.
 
 For a local Compose install, the normal userscript address is http://localhost:3000/backend.
 
+![The server address field in userscript Settings.](images/settings/server-connection.png)
+
 ## Progress looks stale
 
 Progress comes from tile observations and accepted activity reports. The map can change before the
@@ -65,3 +67,5 @@ Use the [issue forms](https://github.com/mia-riezebos/Caelestis/issues/new/choos
 bug. Include the userscript or server version, browser, expected result, actual result, and the
 smallest safe reproduction. Remove access tokens, URLs that should stay private, user data, and
 unrelated browser-console output.
+
+![The debug logging and performance profiling controls.](images/settings/diagnostics.png)

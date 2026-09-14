@@ -17,6 +17,12 @@ Each template can have its own appearance. The appearance panel controls:
 The map rail also gives you quick controls for the focused template. Use the template display menu
 when you need a compact view of its appearance or lifecycle controls.
 
+![Pixel style and overlay controls in the Appearance panel.](images/overlay/pixel-style.png)
+
+![Marker controls in the Appearance panel.](images/overlay/marker-settings.png)
+
+![Palette visibility controls in the Appearance panel.](images/overlay/colour-visibility.png)
+
 ## Find work by colour
 
 Choose a colour in Wplace. Caelestis shows its remaining work in the palette and can fly to the
@@ -26,6 +32,8 @@ draft, cancel it, and hold a key to peek at the unmodified map.
 Pick source colours from the template when you need to see what the artwork asks for. Source picking
 also works when the visible overlay pixels do not fill their source cell. Middle-click colour
 navigation follows the order chosen in Settings: unpainted pixels first or mismatches first.
+
+![A selected Wplace colour with Caelestis remaining-work markers.](images/painting/colour-work.png)
 
 ## Mark what needs attention
 
@@ -38,8 +46,12 @@ Caelestis can mark three different things:
 Markers are a guide, not a replacement for Wplace's own paint confirmation. Server data can arrive
 after the map changes. If something looks stale, see [Troubleshooting](Troubleshooting).
 
+![Mismatch and selected-colour markers over a template.](images/painting/mismatch-markers.png)
+
 ## Shortcuts
 
 Open the keyboard reference from the rail to see the current keys. Every listed action can be
 rebound in [Settings and shortcuts](Settings-and-shortcuts). The reference always shows the bindings
 you have now, not a hard-coded keyboard layout.
+
+![The live keyboard shortcut reference.](images/settings/shortcut-reference.png)

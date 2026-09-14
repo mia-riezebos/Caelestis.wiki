@@ -3,6 +3,8 @@
 Give each issue and pull request one clear job. Search existing work first. Open an issue before a
 larger change so people can agree on its behaviour and scope.
 
+![The Caelestis issue template picker on GitHub.](images/contributing/issue-forms.png)
+
 ## Set up a checkout
 
 Caelestis requires Node.js 22.13 or newer. Corepack installs the pnpm version pinned in the

@@ -37,6 +37,13 @@ http://localhost:3000/backend with a token from this server.
 Use **docker compose down** to stop the stack without deleting data. The **--volumes** option removes
 the database and object volumes. Do not run it unless you intend to erase the server.
 
+## Connect a userscript
+
+After Compose is healthy, add `http://localhost:3000/backend` in the userscript's **Settings**. Use
+an active token from this server when it asks for one.
+
+![The server connection section in userscript Settings.](images/settings/server-connection.png)
+
 ## Choose a production setup
 
 - Keep the default SQLite and filesystem pair for one small server on reliable local storage.

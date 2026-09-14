@@ -12,6 +12,8 @@ scope includes the permissions below it.
 Give people the smallest scope that lets them work. A read token cannot write counters. A report
 token cannot mint itself into an administrator.
 
+![An administrator server connection with access-token controls.](images/settings/access-tokens.png)
+
 ## Bootstrap administrator token
 
 Set **ADMIN_TOKEN** in the server environment before the first start. It is the recovery credential

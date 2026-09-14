@@ -13,6 +13,10 @@ An administrator token also exposes access-token management for that server. Cre
 longer work. The bootstrap administrator token stays in the server environment and never appears
 here.
 
+![The server connection section in Settings.](images/settings/server-connection.png)
+
+![An administrator server connection with access-token controls.](images/settings/access-tokens.png)
+
 ## Painting
 
 **Middle-click colour order** chooses whether colour navigation visits unpainted pixels first or
@@ -41,6 +45,8 @@ These toast choices affect messages inside Wplace:
 | Show painters' viewports | Where painters are looking and their drafted pixels. |
 | Show region claims | Your claims and other painters' claims. Your own fill moves aside under the pointer. |
 
+![Contribution, presence, and claim-sharing controls in Settings.](images/settings/sharing.png)
+
 ## Keyboard shortcuts
 
 Select a key control to record a new binding. Press Escape to keep the old key. Moving a key to one
@@ -56,8 +62,14 @@ You can rebind these actions:
 - Set overlay opacity to 20%, 40%, 60%, 80%, or 100%.
 - Open the keyboard shortcut reference.
 
+![Shortcut rebinding controls in Settings.](images/settings/rebinding.png)
+
+![The shortcut reference for the current bindings.](images/settings/shortcut-reference.png)
+
 ## Diagnostics
 
 **Debug logging** adds detailed console output for a bug report. **Performance profiling** measures
 Caelestis CPU, GPU, and known buffers. It adds a small cost while it is running. You can reset or
 copy the resulting profile from Settings.
+
+![The debug logging and performance profiling controls.](images/settings/diagnostics.png)

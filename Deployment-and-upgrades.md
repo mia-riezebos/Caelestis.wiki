@@ -49,5 +49,7 @@ back up both while writes are stopped. A database-only backup does not restore t
 - Check that a template, shared progress, and WebSocket updates load.
 - Keep the backup until the upgrade has been observed under normal use.
 
+![A dashboard home page after a server has loaded templates and progress.](images/dashboard/home.png)
+
 The [stack testing reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/stack-testing.md)
 describes the release matrix and upgrade checks.

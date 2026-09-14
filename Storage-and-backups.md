@@ -45,4 +45,11 @@ Restore the database and the object backup from the same point in time. Then sta
 previous image if you are rolling back. Do not try to cure a failed migration with an application-only
 rollback.
 
+## Check the restored server
+
+Open the dashboard after a restore. Confirm that a known template, its progress meter, and its map
+view load together before accepting new writes.
+
+![A dashboard template page with its progress meter and map view.](images/dashboard/template.png)
+
 See [Deployment and upgrades](Deployment-and-upgrades) for the exact migration sequence.

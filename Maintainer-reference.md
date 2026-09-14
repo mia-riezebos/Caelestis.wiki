@@ -30,6 +30,6 @@ claim.
 
 ## Documentation media
 
-[README visual brief](README-visuals) names the three current visuals that belong in the README.
-Keep the images current when a major workflow changes. Do not put tokens, private server details, or
-unrelated browser content in a capture.
+[Documentation screenshots](README-visuals) lists the README and wiki image set. Keep the relevant
+image current when a workflow changes. Do not put tokens, private server details, or unrelated
+browser content in a capture.

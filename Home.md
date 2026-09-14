@@ -22,6 +22,8 @@ progress. Its dashboard reads that server data in a browser.
 The userscript works without a server for local templates. Connect a server for a shared template
 library or shared progress.
 
+![The Caelestis template tree beside a placed Wplace overlay.](images/overview/templates-and-overlay.png)
+
 ## Project links
 
 - [Install the stable userscript](https://github.com/mia-riezebos/Caelestis/releases/latest/download/caelestis.user.js)

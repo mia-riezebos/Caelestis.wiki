@@ -21,6 +21,10 @@ settings.
 The [template guide](Templates) covers formats, placement, organisation, and exports. The
 [overlay and painting guide](Overlay-and-painting) covers the controls you will use while painting.
 
+![The template tree beside a placed overlay, with the import action visible.](images/overview/templates-and-overlay.png)
+
+![The Wplace colour palette with Caelestis remaining-work markers on the map.](images/painting/colour-work.png)
+
 ## Connect a server
 
 Open **Settings** in the Caelestis panel. Add the server address and enter an access token if the
@@ -29,6 +33,8 @@ server owner can give you the complete endpoint instead.
 
 Shared templates appear beside local templates. The server provides progress, contributions,
 timelapses, painters, and region claims. Local templates stay in the browser.
+
+![The Caelestis server connection section in Settings.](images/settings/server-connection.png)
 
 ## Open the dashboard
 

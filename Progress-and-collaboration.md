@@ -13,6 +13,8 @@ The server remains the shared source of truth. Caelestis keeps local counters re
 reports and tile observations settle. Coverage can be incomplete while the server waits for a tile
 scan, so a percentage is not proof that every source pixel has been checked.
 
+![A server template page with its progress meter and map view.](images/dashboard/template.png)
+
 ## Finished, frozen, and regression states
 
 - **Finished** means the template is marked complete.
@@ -21,6 +23,8 @@ scan, so a percentage is not proof that every source pixel has been checked.
   ordinary mismatch.
 
 Administrators can dismiss a resolved grief alert. A later loss can create a new alert.
+
+![Timelapse playback controls on a server template page.](images/dashboard/timelapse.png)
 
 ## Favourites are not region claims
 
@@ -48,3 +52,5 @@ claims unchanged.
 Claims can overlap templates but do not require one. They route to eligible connected servers and
 expire after 30 days without renewal from an authenticated owner connection. This prevents abandoned
 areas becoming permanent reservations.
+
+![The claim editor with shape tools, selection state, and Save claims control.](images/collaboration/claim-editor.png)

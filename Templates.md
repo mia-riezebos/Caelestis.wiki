@@ -3,6 +3,8 @@
 Each template has a source image, a position on Wplace, and organisation metadata. Local templates
 stay in this browser. Server templates are available to people connected to that server.
 
+![A placed template beside the Caelestis template tree.](images/overview/templates-and-overlay.png)
+
 ## Import and export
 
 Import PNG images, Blue Marble exports, and native `.wplace` files. Use the normal placement flow
@@ -20,6 +22,8 @@ Place a template where the artwork belongs, then use the overlay controls to fin
 rotation, pixel size, rounding, opacity, and visible colours. Those controls never rewrite the
 original file. Read [Overlay and painting](Overlay-and-painting) for the visual controls.
 
+![The display menu for a placed template.](images/overlay/template-display-menu.png)
+
 ## Organise templates
 
 - Create nested folders and drag rows to the order that makes sense to the group.
@@ -32,6 +36,8 @@ original file. Read [Overlay and painting](Overlay-and-painting) for the visual 
 
 The normal view is a tree. The panel popout also has a preview grid with artwork cards and a separate
 progress pane. Switching views changes no template data.
+
+![The template sort menu.](images/templates/sort-and-filter.png)
 
 ## Native Wplace templates
 
