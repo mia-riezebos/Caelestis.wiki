@@ -11,6 +11,8 @@ Import PNG images, Blue Marble exports, and native `.wplace` files. Use the norm
 to put a template on the map. You can export a placed template as a native `.wplace` file when you
 need to take it back to Wplace.
 
+![The Local template tree with the Import a template action hovered.](images/getting-started/import-template.png)
+
 For an existing template, use its menu to move it, duplicate it, change its source, or remove it.
 **Use canvas artwork** captures the committed Wplace artwork as the new source. It is available for
 local templates and for server templates when your token has administrator access. Treat it as an
@@ -21,6 +23,8 @@ intentional source change, not an undo button.
 Place a template where the artwork belongs, then use the overlay controls to fine-tune its position,
 rotation, pixel size, rounding, opacity, and visible colours. Those controls never rewrite the
 original file. Read [Overlay and painting](Overlay-and-painting) for the visual controls.
+
+![An imported template in placement, with its check and cancel controls beside the map.](images/getting-started/placement-controls.png)
 
 ![The display menu for a placed template.](images/overlay/template-display-menu.png)
 

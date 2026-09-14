@@ -18,6 +18,16 @@ settings.
 3. Adjust the overlay until its pixels line up with the map.
 4. Pick a Wplace colour. Use the template palette or shortcut reference to find remaining pixels.
 
+Start in the Local section of the template tree. Hover **Import a template** and choose the file to
+add.
+
+![The Local template tree with the Import a template action hovered.](images/getting-started/import-template.png)
+
+After import, Caelestis enters placement. Move the artwork, then use the blue check to keep it or
+the × to cancel it.
+
+![An imported template in placement, with its check and cancel controls beside the map.](images/getting-started/placement-controls.png)
+
 The [template guide](Templates) covers formats, placement, organisation, and exports. The
 [overlay and painting guide](Overlay-and-painting) covers the controls you will use while painting.
 

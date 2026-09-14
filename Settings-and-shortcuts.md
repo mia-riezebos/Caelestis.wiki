@@ -72,4 +72,4 @@ You can rebind these actions:
 Caelestis CPU, GPU, and known buffers. It adds a small cost while it is running. You can reset or
 copy the resulting profile from Settings.
 
-![The debug logging and performance profiling controls.](images/settings/diagnostics.png)
+![Debug logging in the Diagnostics section.](images/settings/diagnostics.png)

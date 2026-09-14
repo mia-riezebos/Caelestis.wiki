@@ -23,6 +23,17 @@ when you need a compact view of its appearance or lifecycle controls.
 
 ![Palette visibility controls in the Appearance panel.](images/overlay/colour-visibility.png)
 
+## See the pixel style
+
+These close map views use the same artwork and contrast outline. They make the full, corner, and
+small pixel styles visible at the map scale where they matter.
+
+![Full pixel style with contrast outline.](images/overlay/full-pixel-outline.png)
+
+![Corner pixel style with contrast outline.](images/overlay/corner-pixel-outline.png)
+
+![Small pixel style with contrast outline.](images/overlay/small-pixel-outline.png)
+
 ## Find work by colour
 
 Choose a colour in Wplace. Caelestis shows its remaining work in the palette and can fly to the
@@ -47,6 +58,15 @@ Markers are a guide, not a replacement for Wplace's own paint confirmation. Serv
 after the map changes. If something looks stale, see [Troubleshooting](Troubleshooting).
 
 ![Mismatch and selected-colour markers over a template.](images/painting/mismatch-markers.png)
+
+### Marker size at map zoom
+
+Marker size uses screen pixels. The same selected-colour marker stays the same size while the map
+zooms in and out.
+
+![A selected-colour marker at closer map zoom.](images/painting/markers-close.png)
+
+![The same selected-colour marker at wider map zoom.](images/painting/markers-wide.png)
 
 ## Shortcuts
 
