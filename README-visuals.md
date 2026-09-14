@@ -1,16 +1,17 @@
 # Documentation screenshots
 
-The wiki stores its current screenshots in `images/`. Each image shows one product state or one
-step. Crop to the control and its result. Do not include browser chrome, account details, tokens,
-private chat, or unrelated map space.
+The wiki stores its current screenshots in `images/`. The source repository keeps the three README
+images in `docs/assets/readme/`. Each image shows one product state or one step. Crop to the control
+and its result. Do not include browser chrome, account details, tokens, private chat, or unrelated
+map space.
 
 ## README images
 
 | README section | Image | What it shows |
 | --- | --- | --- |
-| Templates | `images/overview/templates-and-overlay.png` | A placed overlay and the template tree. |
-| Painting | `images/painting/colour-work.png` | The Wplace palette and remaining-work markers. |
-| Shared projects | `images/dashboard/timelapse.png` | A server template with timelapse and progress controls. |
+| Templates | `docs/assets/readme/templates-and-overlay.png` | A placed overlay and the template tree. |
+| Painting | `docs/assets/readme/colour-work.png` | The Wplace palette and remaining-work markers. |
+| Shared projects | `docs/assets/readme/dashboard-timelapse.png` | A server template with timelapse and progress controls. |
 
 Keep the existing hero video above these images. Put each image directly below its matching README
 heading.
