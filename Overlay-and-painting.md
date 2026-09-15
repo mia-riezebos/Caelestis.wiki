@@ -70,8 +70,7 @@ zooms in and out.
 
 ## Shortcuts
 
-Open the keyboard reference from the rail to see the current keys. Every listed action can be
-rebound in [Settings and shortcuts](Settings-and-shortcuts). The reference always shows the bindings
-you have now, not a hard-coded keyboard layout.
+Press `Shift+/` to open the keyboard reference. It shows the keys assigned now. Rebind actions in
+[Settings and shortcuts](Settings-and-shortcuts).
 
-![The live keyboard shortcut reference.](images/settings/shortcut-reference.png)
+![The keyboard shortcut reference for the current bindings.](images/settings/shortcut-reference.png)
