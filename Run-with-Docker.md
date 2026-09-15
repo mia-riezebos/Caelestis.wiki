@@ -60,4 +60,5 @@ and filesystem storage in named Docker volumes. Start from a fork if you want to
 `docker compose down` stops the stack and keeps its data volumes. Use `docker compose down --volumes`
 only when you intend to remove its database and stored objects.
 
-For PostgreSQL, MariaDB, S3, reverse proxies, and Kubernetes, see [Self-hosting](Self-hosting).
+For PostgreSQL, MariaDB, S3, CNPG, and Kubernetes, see [Docker Compose stacks](Docker-Compose-stacks)
+and [Self-hosting](Self-hosting).

@@ -53,3 +53,4 @@ view load together before accepting new writes.
 ![A dashboard template page with its progress meter and map view.](images/dashboard/template.png)
 
 See [Deployment and upgrades](Deployment-and-upgrades) for the exact migration sequence.
+See [S3 object storage](S3-object-storage) for local MinIO and external S3 configuration.

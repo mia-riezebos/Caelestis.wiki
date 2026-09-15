@@ -53,3 +53,5 @@ back up both while writes are stopped. A database-only backup does not restore t
 
 The [stack testing reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/stack-testing.md)
 describes the release matrix and upgrade checks.
+
+See [Container images](Container-images) for Compose image pairs and registry references.
