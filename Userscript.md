@@ -15,6 +15,8 @@ The panel holds the template library, settings, appearance controls, filters, an
 The map rail offers quick controls for the current template, colour work, mismatch markers, other
 painters, and claims.
 
+Need the script first? Follow [Install the userscript](Install-the-userscript).
+
 ![The display menu for a placed template, over the Wplace map.](images/overlay/template-display-menu.png)
 
 ## Pages by task

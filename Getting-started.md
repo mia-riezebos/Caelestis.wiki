@@ -4,12 +4,8 @@ Use a local template without a server. Connect a server when you need shared tem
 
 ## Install the userscript
 
-1. Install a userscript manager, such as [Violentmonkey](https://violentmonkey.github.io/).
-2. Open the [stable Caelestis installer](https://github.com/mia-riezebos/Caelestis/releases/latest/download/caelestis.user.js).
-3. Let the manager install the script, then open [Wplace](https://wplace.live).
-
-Caelestis adds controls beside Wplace's map controls. Open its panel for the template library and
-settings.
+Follow [Install the userscript](Install-the-userscript). It covers the manager, the latest GitHub
+release, and the first Wplace tab with screenshots.
 
 ## Place a template
 
@@ -37,14 +33,8 @@ The [template guide](Templates) covers formats, placement, organisation, and exp
 
 ## Connect a server
 
-Open **Settings** in the Caelestis panel. Add the server address and enter an access token if the
-server requires one. The userscript normally adds `/backend` when you give it a site origin. A
-server owner can give you the complete endpoint instead.
-
-Shared templates appear beside local templates. The server provides progress, contributions,
-timelapses, painters, and region claims. Local templates stay in the browser.
-
-![The Caelestis server connection section in Settings.](images/settings/server-connection.png)
+Follow [Connect to a server](Connect-to-a-server) for the address and token flow. Shared templates
+appear beside local templates. Local templates stay in the browser.
 
 ## Open the dashboard
 

@@ -1,8 +1,10 @@
 ### Start here
 
 - [Home](Home)
+- [Install the userscript](Install-the-userscript)
 - [Getting started](Getting-started)
 - [Userscript guide](Userscript)
+- [Connect to a server](Connect-to-a-server)
 
 ### Use Caelestis
 
@@ -14,6 +16,8 @@
 
 ### Run a server
 
+- [Deploy on Cloudflare](Deploy-on-Cloudflare)
+- [Run with Docker](Run-with-Docker)
 - [Self-hosting](Self-hosting)
 - [Authentication and tokens](Authentication-and-tokens)
 - [Deployment and upgrades](Deployment-and-upgrades)

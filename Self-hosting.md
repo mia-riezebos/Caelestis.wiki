@@ -3,6 +3,9 @@
 Run a Caelestis server for shared templates, shared progress, and a dashboard. Docker Compose is the
 supported starting point.
 
+For a first local server, use [Run with Docker](Run-with-Docker). For a Cloudflare deployment, use
+[Deploy on Cloudflare](Deploy-on-Cloudflare). This page covers storage choices and production setups.
+
 ## Choose the storage pair
 
 | Data | Cloudflare deployment | Self-hosted deployment |

@@ -8,9 +8,11 @@ progress. Its dashboard reads that server data in a browser.
 
 | You are here to… | Start here |
 | --- | --- |
-| Install the userscript and place an image | [Getting started](Getting-started) |
+| Install the userscript | [Install the userscript](Install-the-userscript) |
+| Place an image | [Getting started](Getting-started) |
 | Learn every userscript feature | [Userscript guide](Userscript) |
-| Run a template server | [Self-hosting](Self-hosting) |
+| Run a template server on Cloudflare | [Deploy on Cloudflare](Deploy-on-Cloudflare) |
+| Run a template server with Docker | [Run with Docker](Run-with-Docker) |
 | Help develop Caelestis | [Contributing](Contributing) |
 
 ## Parts of Caelestis
