@@ -1,39 +1,45 @@
 # Connect to a server
 
-Connect a server when you want its shared templates, progress, painters, or claims. Local templates
-stay in the browser either way.
+Connect to use a group's shared templates, progress, and collaboration tools. Ask the server owner for its address and an access token.
 
-## Add the server
+Your local templates stay in this browser and remain separate from the server.
 
-1. Open the Caelestis panel in Wplace. Click the **Settings** gear, outlined below.
+## 1. Open Settings
 
-   ![The Settings gear outlined in orange in the Caelestis panel header.](images/settings/connection-open-settings.png)
+Open the Caelestis panel in Wplace. Click the gear in its header.
 
-2. Enter the server's site origin and click **Add**. For a standard deployment, use its browser URL.
-   Caelestis adds `/backend` itself. Use the full endpoint only when the server owner gives you one.
+![The Settings gear outlined in orange.](images/settings/connection-open-settings.png)
 
-   The example below uses `https://caelestis.mia.cx`. Enter the address your server owner gives you.
+## 2. Add the address
 
-   ![A server address entered beside the Add button, with both outlined in orange.](images/settings/connection-add-address.png)
+Enter the server address and click **Add**. Use the address your server owner gave you; the screenshot shows an example.
 
-3. Find the new server below the address field. If its controls are hidden, click its name to expand it.
+For a normal site address, Caelestis adds `/backend` automatically. If the owner gave you a complete endpoint, enter that instead.
 
-   ![The collapsed Caelestis server row outlined in orange, with its arrow and token status visible.](images/settings/connection-expand-server.png)
+![The example server address and Add button outlined together.](images/settings/connection-add-address.png)
 
-4. If the server asks for a token, paste yours into **Access token** and click **Connect**.
-   Ask the server owner for a token if you don't have one. The screenshot uses a dummy token.
-   An already connected server shows **Update** instead.
+## 3. Open the server entry
 
-   ![The expanded server with a masked token and Connect button outlined in orange.](images/settings/connection-enter-token.png)
+The new server appears below the address field. If its controls are hidden, click the name to expand them.
 
-After connecting, use the back arrow beside **Settings** to return to your templates.
-The server's shared templates appear in their own group, separately from **Local**.
+A **token** badge means the server needs an access token.
 
-## Choose the right token
+![The collapsed server row with its arrow and token badge.](images/settings/connection-expand-server.png)
 
-A server owner creates tokens in the same Settings screen. Choose **Read** for the dashboard or
-viewing shared work. Choose **Report** for normal painting, tile sharing, presence, and claims.
+## 4. Enter your token
 
-![The token label, scope picker, and Create button in Caelestis Settings.](images/settings/access-tokens.png)
+Paste the token into **Access token** and click **Connect**. If the server permits anonymous reading, it may connect without this step.
 
-See [Authentication and tokens](Authentication-and-tokens) for the full scope list.
+![An expanded server with a masked example token and Connect button.](images/settings/connection-enter-token.png)
+
+Use **Report** for painting reports, presence, and claims. **Read** lets you view shared work. Ask the owner for another token if yours lacks the access you need.
+
+After connecting, use the back arrow beside **Settings** to return to the template panel. The server's templates appear under its name.
+
+## Change or remove a connection
+
+To replace a token, expand the connected server, paste the new value, and click **Update**.
+
+**Disconnect** removes the connection from this browser. It does not remove the server's templates or other people's access.
+
+If the connection fails, see [Troubleshooting](Troubleshooting#a-server-will-not-connect). Server owners can create tokens through [Authentication and tokens](Authentication-and-tokens#create-a-token).

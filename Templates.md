@@ -1,61 +1,57 @@
 # Templates
 
-Each template has a source image, a position on Wplace, and organisation metadata. Local templates
-stay in this browser. Server templates are available to people connected to that server.
+A template is artwork placed at a position on Wplace. Caelestis lists local, server, and native Wplace templates in the panel.
 
-![A placed template beside the Caelestis template tree.](images/overview/templates-and-overlay.png)
+## Import a template
 
-## Import and export
+Hover **Local** and click its import icon, outlined below, or click **Import a template** beneath the list. Choose a PNG, Blue Marble export, or `.wplace` file. Follow [Getting started](Getting-started) for placement.
 
-Import PNG images, Blue Marble exports, and native `.wplace` files. Use the normal placement flow
-to put a template on the map. You can export a placed template as a native `.wplace` file when you
-need to take it back to Wplace.
+![Import a template in the Local section.](images/getting-started/import-template.png)
 
-![The Local template tree with the Import a template action hovered.](images/getting-started/import-template.png)
+## Open a template's actions
 
-For an existing template, use its menu to move it, duplicate it, change its source, or remove it.
-**Use canvas artwork** captures the committed Wplace artwork as the new source. It is available for
-local templates and for server templates when your token has administrator access. Treat it as an
-intentional source change, not an undo button.
+Hover a row to reveal its buttons. Right-click the row for its actions menu. On touch, use its actions button. The available actions depend on where the template lives and your server permissions.
 
-## Place and adjust artwork
+![A template row with its hover actions visible.](images/templates/row-actions.png)
 
-Place a template where the artwork belongs, then use the overlay controls to fine-tune its position,
-rotation, pixel size, rounding, opacity, and visible colours. Those controls never rewrite the
-original file. Read [Overlay and painting](Overlay-and-painting) for the visual controls.
+![The actions menu for a local template.](images/templates/actions-menu.png)
 
-![An imported template in placement, with its check and cancel controls beside the map.](images/getting-started/placement-controls.png)
+| Action | What it does |
+| --- | --- |
+| Go to | Moves the map to the artwork. |
+| Move | Repositions a local template on the map. Confirm or cancel the placement when finished. |
+| Rename | Edits the name in the tree. Press Enter to save or Escape to cancel. |
+| Export .wplace | Downloads a native Wplace template file. |
+| Copy to a server | Copies local artwork to a server where you have administrator access. |
+| Use canvas artwork | Replaces the source image with the committed artwork currently on Wplace. |
+| Delete | Removes the template from its store after confirmation. |
 
-![The display menu for a placed template.](images/overlay/template-display-menu.png)
+For server templates, administrators also get **Move to folder**, **Replace artwork**, publication controls, and **Mark as…**.
 
-## Organise templates
+Changing the overlay's appearance does not change the source image. **Use canvas artwork** and **Replace artwork** do.
 
-- Create nested folders and drag rows to the order that makes sense to the group.
-- Rename folders and templates in place.
-- Move local templates between folders or upload them to a server you administer.
-- Add reusable tags to local or server folders and templates.
-- Search by name, then combine it with filters for source, visibility, lifecycle, alarms, claims,
-  and tags.
-- Sort the same library a different way when you need to inspect progress or new work.
+## Folders, search, and filters
 
-The normal view is a tree. The panel popout also has a preview grid with artwork cards and a separate
-progress pane. Switching views changes no template data.
+Open a folder's actions menu to create a child folder or import artwork into it. Drag rows to organise the tree.
 
-![The template sort menu.](images/templates/sort-and-filter.png)
+Search finds templates by name. The filter button beside search narrows the list by source, visibility, state, alarms, claims, or tags.
+
+![The template filters, with their available choices.](images/templates/filters.png)
+
+The sort button changes the order of the list. Use it to find new templates or compare remaining work.
+
+![The sort menu beside the template search field.](images/templates/sort-and-filter.png)
+
+In the panel popout, switch between the tree and a preview grid. The grid shows artwork cards and lets you open a template's progress beside the library.
 
 ## Native Wplace templates
 
-Caelestis reads Wplace personal templates and preserves their folders, appearance, and artwork
-history. It also works with Wplace alliance templates. Local and server stores remain separate from
-those native stores. An alliance can therefore use Caelestis storage without inheriting Wplace's
-native storage limits.
+Caelestis reads Wplace's personal and alliance templates, including their folders and appearance. These stores remain separate from **Local** and connected servers.
 
-## Template states
+Export with **Export .wplace** when you want to move artwork between Caelestis and Wplace's native tools.
 
-Server templates can show progress, a finished state, a frozen timelapse, or a regression warning.
-Finished and frozen mean different things. Finishing stops ordinary work. Freezing keeps the
-timelapse at a deliberate endpoint. A warning marks a sustained loss of correct pixels, not every
-ordinary mismatch.
+## Shared templates
 
-Use [Progress and collaboration](Progress-and-collaboration) for what those states mean to painters
-and administrators.
+A server administrator imports and publishes artwork for the group. Unpublished templates are visible to administrators, not ordinary readers.
+
+Use [Progress and collaboration](Progress-and-collaboration) for progress, favourites, and finished or frozen states.

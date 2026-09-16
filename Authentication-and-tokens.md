@@ -1,49 +1,57 @@
 # Authentication and tokens
 
-A Caelestis server can be open for reading or require a token. Tokens use a simple ladder: a higher
-scope includes the permissions below it.
+A token grants access to one Caelestis server. The server owner decides who receives one.
 
-| Scope | Use it for |
+## Token scopes
+
+| Scope | Allows |
 | --- | --- |
-| **read** | Viewing published templates, progress, and the dashboard. |
-| **report** | Reading plus normal paint and tile reports, presence, favourites, and a painter's own claims. |
-| **admin** | All report permissions plus server templates, token management, administration, and unpublished views. |
+| **Read** | Published templates, progress, and other read-only server data. |
+| **Report** | Read access, painting and tile reports, presence, favourites, and the painter's own claims. |
+| **Admin** | Report access, template administration, unpublished data, and token management. |
 
-Give people the smallest scope that lets them work. A read token cannot write counters. A report
-token cannot mint itself into an administrator.
+Use **Report** for painters. Use **Read** for the dashboard's backend connection. Use **Admin** only for people who manage the server.
 
-![An administrator server connection with access-token controls.](images/settings/access-tokens.png)
+## Create a token
+
+Connect the userscript with an administrator token, then open **Settings** and expand the server. Its **Access tokens** controls appear below the connection.
+
+Enter a label that identifies the person or service. Choose a scope and click **Create**. This example creates a read token for a dashboard.
+
+![Dashboard entered as the token label, with Read selected and Create visible.](images/settings/create-read-token.png)
+
+Copy the new token and give it to its intended recipient through a private channel. The server does not show this value again.
+
+![The newly created token and its Copy control. The value is concealed in this screenshot.](images/settings/copy-new-token.png)
+
+The recipient enters it in their server connection. See [Connect to a server](Connect-to-a-server).
+
+## Revoke a token
+
+In **Access tokens**, find the token by its label. Click the **×** beside it, then confirm **Delete**. The token stops granting access. Existing historical reports remain part of the server's records.
+
+![The delete control beside a token, outlined in orange.](images/settings/revoke-token.png)
+
+If you lose a token's value, revoke it and create a replacement.
 
 ## Bootstrap administrator token
 
-Set **ADMIN_TOKEN** in the server environment before the first start. It is the recovery credential
-for the server. Keep it private. The API stores only its digest and never returns the original value.
+`ADMIN_TOKEN` is set in the backend environment or Worker secrets. It lets the owner administer a new server before other tokens exist.
 
-Administrators can create labelled access tokens in the userscript Settings. Revoke a token as soon
-as the person, device, or integration no longer needs it. Revocation stops future access. It does not
-rewrite historical paint or tile reports that already reached the server.
+This token is managed through the deployment, not the token list. Change or remove it in the environment when you need to rotate it.
 
-## Frontend read token
+## Dashboard read token
 
-A separate-container deployment needs **CAELESTIS_READ_TOKEN**. It must name an active **read** token
-on the backend. It lets the frontend read the server while keeping **ADMIN_TOKEN** out of the
-frontend container.
+`CAELESTIS_READ_TOKEN` is the frontend's private backend credential. It stays on the server; it is not a dashboard visitor login.
 
-Use a different value from **ADMIN_TOKEN**. If the read token is revoked, the frontend fails its
-readiness check until you replace it with an active read-only token.
+In Docker, the backend registers the configured read token on first startup. For Cloudflare, create a **Read** token and store it in the frontend Worker.
+
+Use a different value from `ADMIN_TOKEN`. A revoked token remains revoked; replace it with an active read token.
+
+Anyone who can reach the dashboard can view what it serves. Protect the frontend separately if you want a private site.
 
 ## Open access
 
-Set **OPEN_ACCESS=true** only when anonymous readers should see published work. Open access grants
-read access only. It never grants reporting or administration. Token holders keep their real scope
-on an open server.
+`OPEN_ACCESS=true` allows anonymous backend reads of published work. It does not allow anonymous painting reports or administration.
 
-## Keep secrets out of the wrong places
-
-- Keep tokens out of Git, screenshots, browser-console logs, and issue comments.
-- Put Docker secrets in a private **.env** file or your deployment secret store.
-- Put Kubernetes secrets in Kubernetes Secrets or an external secret manager.
-- Give a dashboard reader a read token, not an administrator token.
-- Send a suspected token leak through the [security process](https://github.com/mia-riezebos/Caelestis/security/policy).
-
-For endpoint and compatibility details, see the [backend API versioning reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/backend-api-versioning.md).
+Keep tokens out of Git, screenshots, and logs. Report a suspected leak through the [security policy](https://github.com/mia-riezebos/Caelestis/security/policy).

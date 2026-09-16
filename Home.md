@@ -1,36 +1,34 @@
 # Caelestis
 
-Caelestis is a userscript for Wplace. It displays image templates over the map and includes tools
-for placement, overlay appearance, and colour work. A Caelestis server stores shared templates and
-progress. Its dashboard reads that server data in a browser.
+Caelestis adds image templates and painting tools to [Wplace](https://wplace.live). Import your artwork, place it on the map, and adjust the overlay to see where each colour belongs.
 
-## Start here
+You can use it on your own without a server. A server lets a group share templates, track progress, and see where others are working. The web dashboard shows those templates and their history outside Wplace.
 
-| You are here to… | Start here |
+![A template placed on Wplace, with the Caelestis template panel open.](images/overview/templates-and-overlay.png)
+
+## Start painting
+
+[Install the userscript](Install-the-userscript), then follow [Getting started](Getting-started) to place your first template.
+
+| I want to… | Read |
 | --- | --- |
-| Install the userscript | [Install the userscript](Install-the-userscript) |
-| Place an image | [Getting started](Getting-started) |
-| Learn every userscript feature | [Userscript guide](Userscript) |
-| Run a template server on Cloudflare | [Deploy on Cloudflare](Deploy-on-Cloudflare) |
-| Run a template server with Docker | [Run with Docker](Run-with-Docker) |
-| Help develop Caelestis | [Contributing](Contributing) |
+| Import, move, or organise artwork | [Templates](Templates) |
+| Change pixel styles, outlines, or markers | [Overlay and painting](Overlay-and-painting) |
+| Join a group's server | [Connect to a server](Connect-to-a-server) |
+| Track progress or paint with others | [Progress and collaboration](Progress-and-collaboration) |
+| Change sharing settings or keyboard shortcuts | [Settings and shortcuts](Settings-and-shortcuts) |
+| View templates and timelapses in a browser | [Dashboard](Dashboard) |
 
-## Parts of Caelestis
+## Run a server
 
-- The userscript runs in Wplace. It manages templates and displays the overlay and paint markers.
-- The server stores shared templates, progress, presence, favourites, and region claims.
-- The dashboard displays server templates, contributions, pace, history, and timelapses.
+The backend stores shared artwork and progress. The frontend serves the dashboard. You can run both with [Docker](Run-with-Docker) or on [Cloudflare](Deploy-on-Cloudflare).
 
-The userscript works without a server for local templates. Connect a server for a shared template
-library or shared progress.
-
-![The Caelestis template tree beside a placed Wplace overlay.](images/overview/templates-and-overlay.png)
+[Self-hosting](Self-hosting) compares the deployment options. The Docker guides cover SQLite, PostgreSQL, MariaDB, CNPG, and S3 storage separately.
 
 ## Project links
 
-- [Install the stable userscript](https://github.com/mia-riezebos/Caelestis/releases/latest/download/caelestis.user.js)
-- [Dashboard](https://caelestis.mia.cx)
-- [GitHub repository](https://github.com/mia-riezebos/Caelestis)
-- [Releases](https://github.com/mia-riezebos/Caelestis/releases)
+- [GitHub releases](https://github.com/mia-riezebos/Caelestis/releases)
+- [Official dashboard](https://caelestis.mia.cx)
 - [The Quilt Discord](https://discord.gg/thequilt)
-- [Issue tracker](https://github.com/mia-riezebos/Caelestis/issues)
+- [Report a bug](https://github.com/mia-riezebos/Caelestis/issues/new/choose)
+- [Contribute](Contributing)

@@ -1,48 +1,39 @@
 # Getting started
 
-Use a local template without a server. Connect a server when you need shared templates or progress.
+This guide places a local template on Wplace. You need the [userscript installed](Install-the-userscript) and an image to paint. You do not need a Caelestis server.
 
-## Install the userscript
+## 1. Import your artwork
 
-Follow [Install the userscript](Install-the-userscript). It covers the manager, the latest GitHub
-release, and the first Wplace tab with screenshots.
+Open the Caelestis panel from Wplace's map controls. Hover the **Local** heading and click its import icon, outlined below. The **Import a template** button below the list does the same thing. Choose your file.
 
-## Place a template
+Caelestis accepts PNG images, Blue Marble exports, and native `.wplace` files.
 
-1. Import a PNG, Blue Marble export, or native `.wplace` file.
-2. Put the template at the part of the map you want to paint.
-3. Adjust the overlay until its pixels line up with the map.
-4. Pick a Wplace colour. Use the template palette or shortcut reference to find remaining pixels.
+![The Import a template control in the Local section.](images/getting-started/import-template.png)
 
-Start in the Local section of the template tree. Hover **Import a template** and choose the file to
-add.
+## 2. Place it on the map
 
-![The Local template tree with the Import a template action hovered.](images/getting-started/import-template.png)
+For an image without a saved position, move the artwork to where you want to paint. Use the blue checkmark to confirm the position. The **×** cancels placement.
 
-After import, Caelestis enters placement. Move the artwork, then use the blue check to keep it or
-the × to cancel it.
+![Artwork in placement mode, with the confirm and cancel controls visible.](images/getting-started/placement-controls.png)
 
-![An imported template in placement, with its check and cancel controls beside the map.](images/getting-started/placement-controls.png)
+## 3. Check the overlay
 
-The [template guide](Templates) covers formats, placement, organisation, and exports. The
-[overlay and painting guide](Overlay-and-painting) covers the controls you will use while painting.
+Your template now appears under **Local**. Zoom in until individual map pixels are visible. Check that the artwork sits where you intended.
 
-![The template tree beside a placed overlay, with the import action visible.](images/overview/templates-and-overlay.png)
+The eye beside a template shows or hides its overlay. Use the template's actions menu to move it again.
 
-![The Wplace colour palette with Caelestis remaining-work markers on the map.](images/painting/colour-work.png)
+![The placed Strawberry template and its row under Local.](images/getting-started/placed-template.png)
 
-## Connect a server
+## 4. Choose a colour and paint
 
-Follow [Connect to a server](Connect-to-a-server) for the address and token flow. Shared templates
-appear beside local templates. Local templates stay in the browser.
+Select a colour in Wplace's palette. Caelestis marks remaining work for that colour. Paint through Wplace as usual.
 
-## Open the dashboard
+Press `Shift+/` to see the current keyboard shortcuts. The [painting guide](Overlay-and-painting) explains colour navigation and marker settings.
 
-The official dashboard is at [caelestis.mia.cx](https://caelestis.mia.cx). For another server, open
-its dashboard URL and use the same read token as the userscript when it asks. The
-[dashboard guide](Dashboard) explains its folder, template, progress, and timelapse views.
+![The Strawberry template above Wplace's paint drawer, with Red selected.](images/painting/select-colour.png)
 
-## If the install did not work
+## Continue
 
-Confirm that the userscript manager lists Caelestis as enabled. Reload Wplace after installing or
-updating it. If the panel still does not appear, start with [Troubleshooting](Troubleshooting).
+- [Change the overlay](Overlay-and-painting) to use smaller pixels, rounded corners, or outlines.
+- [Organise templates](Templates) into folders and tags.
+- [Connect to a server](Connect-to-a-server) to use shared templates and progress.

@@ -1,60 +1,43 @@
 # Self-hosting
 
-Run a Caelestis server for shared templates, shared progress, and a dashboard. Docker Compose is the
-supported starting point. The stack reference pages keep each database and storage choice separate.
-
-For a first local server, use [Run with Docker](Run-with-Docker). For a Cloudflare deployment, use
-[Deploy on Cloudflare](Deploy-on-Cloudflare).
+Run your own Caelestis server to share templates and progress with a group. The backend stores the data; the frontend serves the dashboard and forwards userscript requests.
 
 ## Choose a deployment
 
-| Deployment | Use it when | Start here |
+| Setup | Database and artwork storage | Guide |
 | --- | --- | --- |
-| Docker Compose default | One small server uses local SQLite and filesystem objects. | [Run with Docker](Run-with-Docker) |
-| Docker Compose plus PostgreSQL | PostgreSQL runs beside the application. | [PostgreSQL Docker stack](Docker-Compose-with-PostgreSQL) |
-| Docker Compose plus MariaDB | MariaDB 11.8 runs beside the application. | [MariaDB Docker stack](Docker-Compose-with-MariaDB) |
-| Docker Compose plus MinIO or external S3 | Objects should not live on the Docker host. | [S3 object storage](S3-object-storage) |
-| Docker Compose plus existing CNPG | CNPG runs elsewhere and the app runs in Docker. | [CNPG Docker stack](Docker-Compose-with-CNPG) |
-| Kubernetes | The application, database, and storage run in or beside a cluster. | [Kubernetes with Helm](Kubernetes-with-Helm) |
+| Docker, default | SQLite and files in Docker volumes | [Run with Docker](Run-with-Docker) |
+| Docker with PostgreSQL | PostgreSQL container and filesystem objects | [PostgreSQL](Docker-Compose-with-PostgreSQL) |
+| Docker with MariaDB | MariaDB 11.8 container and filesystem objects | [MariaDB](Docker-Compose-with-MariaDB) |
+| Docker with an existing CNPG database | External PostgreSQL primary and filesystem or S3 objects | [CNPG](Docker-Compose-with-CNPG) |
+| Docker with S3 | Any supported database, with MinIO or an external bucket | [S3 storage](S3-object-storage) |
+| Kubernetes | Helm chart with your database and storage | [Kubernetes with Helm](Kubernetes-with-Helm) |
+| Cloudflare | Workers, D1, R2, and Durable Objects | [Deploy on Cloudflare](Deploy-on-Cloudflare) |
 
-See [Docker Compose stacks](Docker-Compose-stacks) for the exact Compose-file combinations and
-common commands. See [Container images](Container-images) when you run a published release instead
-of building locally.
+For a first local installation, start with Docker's default stack. You can choose another database or object store before creating data.
 
-## Choose the storage pair
+Changing a storage setting does not move existing data to the new provider.
 
-| Data | Cloudflare deployment | Self-hosted deployment |
-| --- | --- | --- |
-| Relational records | D1 | SQLite, PostgreSQL including CNPG, or MariaDB 11.8 |
-| Artwork, tile blobs, and social images | R2 | Filesystem or S3-compatible storage |
-| Live state, counters, and jobs | Durable Objects | Persistent coordinator tables in the selected database |
+## What you need
 
-Use one active backend replica. PostgreSQL can still use CNPG replicas and failover. The application
-must connect to the writable primary and keep its ownership lock there.
+For Docker, you need Docker Compose and disk space for the database, template images, and retained tile history. The supplied stack builds the backend and frontend from the checkout.
 
-## Connect a userscript
+For remote access, you also need an HTTPS address. Put a reverse proxy in front of the frontend, enable WebSocket forwarding, and set `ORIGIN` to its public URL.
 
-After Compose is healthy, add `http://localhost:3000/backend` in the userscript's **Settings**. Use
-an active token from this server when it asks for one.
+The frontend is available to anyone who can reach its URL. Its backend read token is a server credential, not a visitor login. Restrict access at your proxy if the dashboard should be private.
 
-![The server connection section in userscript Settings.](images/settings/server-connection.png)
+## Backend replicas
 
-## Shared rules
+Run one active backend per database. The backend holds an ownership lock and stops if it loses the database connection.
 
-Use one active backend replica. PostgreSQL can still use CNPG replicas and failover, but the
-application connects to the writable primary and keeps its ownership lock there. Use a direct
-connection or session pooling, not transaction pooling.
+PostgreSQL can have replicas and failover, including through CNPG. Caelestis connects to the writable primary. Use a direct connection or session pooling, not transaction pooling.
 
-Keep the frontend and backend separate. The frontend receives the read token, never the bootstrap
-administrator token. Put an HTTPS reverse proxy in front of a remote server. Forward WebSocket
-upgrades and allow long-lived connections.
+SQLite needs local or block-backed storage with working POSIX locks. Do not put its database on a network filesystem.
 
-## Next steps
+## After installation
 
-- [Authentication and tokens](Authentication-and-tokens)
-- [Docker Compose stacks](Docker-Compose-stacks)
-- [Kubernetes with Helm](Kubernetes-with-Helm)
-- [Deployment and upgrades](Deployment-and-upgrades)
-- [Storage and backups](Storage-and-backups)
-- [Troubleshooting](Troubleshooting)
-- [Complete self-hosting reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/self-hosting.md)
+[Connect the userscript](Connect-to-a-server), add artwork, and create report tokens for painters. Keep the bootstrap administrator token private.
+
+Before upgrading, read [Storage and backups](Storage-and-backups) and [Deployment and upgrades](Deployment-and-upgrades).
+
+The [source configuration reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/self-hosting.md) lists all runtime variables.

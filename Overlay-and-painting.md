@@ -1,76 +1,88 @@
 # Overlay and painting
 
-Caelestis renders a template over Wplace without changing its source image. Configure the overlay,
-then use it to find paint work.
+The overlay shows your template over Wplace. Its appearance affects what you see, not the artwork stored in the template.
 
-## Configure the overlay
+## Change the pixel style
 
-Each template can have its own appearance. The appearance panel controls:
+Open **Appearance** in the Caelestis panel header. The pixel presets give you a starting point; the sliders adjust the size, rounding, rotation, position within each cell, and opacity.
 
-- Pixel size and rounding, including small-pixel, full-pixel, and corner-pixel styles.
-- Position, rotation, and opacity.
-- Contrast rings around pixels that need more separation from the map.
-- Which palette colours are visible.
-- Mismatch, unpainted, and selected-colour markers, with their size and colour.
-- Dimming of other visible templates while you work on one.
+These are the overlay pixels' settings. To move the artwork to another place on the map, use the template's **Move** action.
 
-The map rail also gives you quick controls for the focused template. Use the template display menu
-when you need a compact view of its appearance or lifecycle controls.
+![Pixel presets and appearance sliders.](images/overlay/pixel-style.png)
 
-![Pixel style and overlay controls in the Appearance panel.](images/overlay/pixel-style.png)
+Zoom in while adjusting them. At a distant zoom, small differences in shape are hard to see.
 
-![Marker controls in the Appearance panel.](images/overlay/marker-settings.png)
+### Full pixels
 
-![Palette visibility controls in the Appearance panel.](images/overlay/colour-visibility.png)
+Full pixels cover most of each map cell.
 
-## See the pixel style
+![Full overlay pixels with a contrast outline, viewed close enough to see individual cells.](images/overlay/full-pixel-outline.png)
 
-These close map views use the same artwork and contrast outline. They make the full, corner, and
-small pixel styles visible at the map scale where they matter.
+### Corner pixels
 
-![Full pixel style with contrast outline.](images/overlay/full-pixel-outline.png)
+Corner pixels leave the centre of the map cell visible.
 
-![Corner pixel style with contrast outline.](images/overlay/corner-pixel-outline.png)
+![Corner overlay pixels with the underlying artwork visible between them.](images/overlay/corner-pixel-outline.png)
 
-![Small pixel style with contrast outline.](images/overlay/small-pixel-outline.png)
+### Small pixels
 
-## Find work by colour
+Small pixels leave more of the canvas visible around each target colour.
 
-Choose a colour in Wplace. Caelestis shows its remaining work in the palette and can fly to the
-nearest unfinished pixel for that colour. You can cycle unfinished colours, open or commit a paint
-draft, cancel it, and hold a key to peek at the unmodified map.
+![Small overlay pixels with contrast outlines.](images/overlay/small-pixel-outline.png)
 
-Pick source colours from the template when you need to see what the artwork asks for. Source picking
-also works when the visible overlay pixels do not fill their source cell. Middle-click colour
-navigation follows the order chosen in Settings: unpainted pixels first or mismatches first.
+**Contrast outline** adds an outline behind the overlay. It remains visible until Wplace artwork covers it.
 
-![A selected Wplace colour with Caelestis remaining-work markers.](images/painting/colour-work.png)
+## Change one template
 
-## Mark what needs attention
+Open the template display menu on the map rail. Expand **Pixels**, **Markers**, or **Colours** to change that group.
 
-Caelestis can mark three different things:
+**Use defaults** keeps a group linked to the default appearance. Turn it off to give this template its own settings.
 
-- **Mismatches** are painted pixels with the wrong target colour.
-- **Unpainted pixels** are target pixels the server has not observed as correct.
-- **Selected-colour markers** show the unfinished work for the Wplace colour you chose.
+![The template display menu with its Pixels, Markers, and Colours sections.](images/overlay/template-display-menu.png)
 
-Markers are a guide, not a replacement for Wplace's own paint confirmation. Server data can arrive
-after the map changes. If something looks stale, see [Troubleshooting](Troubleshooting).
+## Show only the colours you need
 
-![Mismatch and selected-colour markers over a template.](images/painting/mismatch-markers.png)
+In **Colours**, toggle palette swatches to show or hide those colours in the overlay. **Highlight the selected colour** follows your selection in Wplace's paint drawer.
 
-### Marker size at map zoom
+![Colour visibility controls beside the resulting overlay.](images/overlay/colour-visibility.png)
 
-Marker size uses screen pixels. The same selected-colour marker stays the same size while the map
-zooms in and out.
+## Find remaining work
 
-![A selected-colour marker at closer map zoom.](images/painting/markers-close.png)
+Select a colour in Wplace. Caelestis shows remaining work for that colour and can move the map to unfinished pixels.
 
-![The same selected-colour marker at wider map zoom.](images/painting/markers-wide.png)
+The middle-click navigation order is in **Settings → Painting**. It searches the template under the viewport centre, or the nearest template if the centre is empty.
 
-## Shortcuts
+![The selected Wplace colour, remaining-work counts, and markers on the map.](images/painting/colour-work.png)
 
-Press `Shift+/` to open the keyboard reference. It shows the keys assigned now. Rebind actions in
-[Settings and shortcuts](Settings-and-shortcuts).
+## Set up markers
 
-![The keyboard shortcut reference for the current bindings.](images/settings/shortcut-reference.png)
+Open **Appearance → Markers**.
+
+| Control | What it marks |
+| --- | --- |
+| Mark mismatched pixels | Painted pixels whose colour differs from the template. |
+| Include unpainted pixels | Adds blank pixels to the mismatch markers, below the configured remaining-work threshold. |
+| Mark selected colour pixels | Template pixels asking for the colour selected in Wplace. |
+| Dim other colours | Makes other colours' markers less prominent while following one colour. |
+
+Each marker kind has colour and size controls. Enable the marker kind before adjusting its controls.
+
+![Enabled mismatch-marker controls, including their colour and size.](images/overlay/marker-settings.png)
+
+![Mismatch markers on artwork whose canvas colours differ from the template.](images/painting/mismatch-markers.png)
+
+### Markers keep their screen size
+
+Zoom changes the map, not the marker size. These two views show the same marker at different zoom levels.
+
+![Selected-colour marker at a close map zoom.](images/painting/markers-close.png)
+
+![The same marker at a wider map zoom, still the same size on screen.](images/painting/markers-wide.png)
+
+## Keyboard controls
+
+Press `Shift+/` to open the keyboard reference. It shows your current bindings for colour navigation, paint drafts, map peeking, overlay visibility, and opacity.
+
+![The keyboard reference with the current bindings.](images/settings/shortcut-reference.png)
+
+Change bindings in [Settings and shortcuts](Settings-and-shortcuts#keyboard-shortcuts).

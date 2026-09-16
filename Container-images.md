@@ -1,43 +1,52 @@
 # Container images
 
-Each server release publishes matching backend and frontend images for `linux/amd64` and `linux/arm64`.
-Use the pair listed on one release. Do not mix a backend from one release with a frontend from another.
+The backend and frontend are separate images. Use the tested pair from the same server release.
 
-## Registries
+## Images and architectures
 
-| Registry | Backend | Frontend |
+| Image | Docker Hub | GHCR |
 | --- | --- | --- |
-| Docker Hub | `miacx/caelestis-backend` | `miacx/caelestis-frontend` |
-| GitHub Container Registry | `ghcr.io/mia-riezebos/caelestis-backend` | `ghcr.io/mia-riezebos/caelestis-frontend` |
+| Backend | `miacx/caelestis-backend` | `ghcr.io/mia-riezebos/caelestis-backend` |
+| Frontend | `miacx/caelestis-frontend` | `ghcr.io/mia-riezebos/caelestis-frontend` |
 
-The release assets list the tested image references, digests, versions, and checksums. Patch tags are
-immutable. Use a matching release pair when you pin a production deployment.
+The release workflow builds `linux/amd64` and `linux/arm64`. Backend artifacts include Node and Bun runtime variants.
 
-## Use published images with Compose
+## Find a release pair
 
-Put the two matching image references in `.env`.
+Open [GitHub releases](https://github.com/mia-riezebos/Caelestis/releases) and choose a **server release**, not a userscript release.
+
+The `*-dockerhub-image.txt` and `*-ghcr-image.txt` assets contain immutable image references. Use both references from one release and registry. If no server release is available, [build with Docker](Run-with-Docker).
+
+Pair tags include both app versions, such as `backend-1.2.3-frontend-4.5.6`. That is a format example, not a version to copy.
+
+## Use the images
+
+Set the references in `.env`:
 
 ~~~dotenv
-CAELESTIS_BACKEND_IMAGE=miacx/caelestis-backend:YOUR_BACKEND_TAG
-CAELESTIS_FRONTEND_IMAGE=miacx/caelestis-frontend:YOUR_FRONTEND_TAG
+CAELESTIS_BACKEND_IMAGE=replace-with-the-backend-image-reference
+CAELESTIS_FRONTEND_IMAGE=replace-with-the-frontend-image-reference
 ~~~
 
-Then use the normal stack files without building from the checkout.
+With your usual Compose file list, run:
 
 ~~~sh
-docker compose -f compose.yaml pull
-docker compose -f compose.yaml up -d --no-build --wait
+docker compose pull
+docker compose up -d --no-build --wait
 ~~~
 
-Include the same extra `-f` files when your stack uses PostgreSQL, MariaDB, S3, or CNPG.
+The `--no-build` flag uses the configured images instead of building the checkout. Include your database and storage overlays as described in [Docker Compose stacks](Docker-Compose-stacks).
 
-## Runtime variants
+## Container settings
 
-Backend releases can include explicit `-node` and `-bun` variants. Select a suffix only when you
-mean to choose that runtime. The dashboard uses its matching frontend image.
+| Setting | Value |
+| --- | --- |
+| Application UID/GID | `1000:1000` |
+| Listener port | `3000` in each Compose container |
+| Backend persistent directory | `/data` |
+| Shared filesystem objects | `/objects` |
+| Health endpoints | `/health/live` and `/health/ready` |
 
-## Update safely
+These are Caelestis images, not LinuxServer.io images. They do not use `PUID` or `PGID` configuration.
 
-Take a consistent database and object backup first. Pull the new matching pair, start it with the
-same stack files and volumes, then check the dashboard and one userscript connection. See
-[Deployment and upgrades](Deployment-and-upgrades) for the migration sequence.
+Before changing versions, follow [Deployment and upgrades](Deployment-and-upgrades).

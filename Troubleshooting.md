@@ -1,71 +1,78 @@
 # Troubleshooting
 
-Start with the small thing that can explain the symptom. Do not rotate credentials, delete data, or
-reinstall the server until the narrow check fails.
+## The Caelestis button is missing
 
-## The userscript does not appear
+Check that your userscript manager lists Caelestis and that it is enabled. Reload [Wplace](https://wplace.live) after installing or updating.
 
-1. Confirm that your userscript manager lists Caelestis as enabled.
-2. Reload Wplace after installing or updating the script.
-3. Check that the page is Wplace itself, not a copied map or an unsupported embedded view.
-4. Open the browser console only if you need a report. Turn on **Debug logging** in Caelestis Settings
-   first, then remove tokens and private data before sharing output.
+On Chromium browsers, check whether your manager requires **Allow User Scripts** or extension developer mode. Follow the manager's browser-specific instructions in [Install the userscript](Install-the-userscript).
 
 ## A server will not connect
 
-1. Check the exact server address. When you enter a site origin, Caelestis normally uses its
-   **/backend** path.
-2. Confirm that a remote server uses HTTPS and forwards WebSocket upgrades.
-3. Check the token scope. A private dashboard needs **read**. Painting, presence, and claims need
-   **report** or **admin**.
-4. Ask the server owner whether the token was revoked or the server is in maintenance.
+Check the address in **Settings → Servers**. A normal site address gets `/backend` added automatically. If the owner supplied a complete endpoint, use that.
 
-For a local Compose install, the normal userscript address is http://localhost:3000/backend.
+A **token** status means the server needs a valid credential. Ask its owner for a token, paste it into the expanded connection, and click **Connect**.
 
-![The server address field in userscript Settings.](images/settings/server-connection.png)
+![The token field and Connect button for a server requiring authentication.](images/settings/connection-enter-token.png)
+
+Use **Report** or **Admin** for painting reports, presence, and claims. **Read** only grants read access.
+
+For a remote server, use HTTPS. The proxy must forward WebSocket upgrades. If HTTP data loads but live updates fail, ask the owner to check that proxy configuration.
+
+## The dashboard says it cannot reach the server
+
+The owner should check the frontend's backend address or Worker binding and `CAELESTIS_READ_TOKEN`. A missing or revoked read token prevents backend reads.
+
+Docker owners can check:
+
+~~~sh
+docker compose ps
+docker compose logs --tail=100 backend frontend
+curl --fail http://localhost:3000/health/ready
+~~~
+
+Use the stack's normal Compose files and configured host port.
 
 ## Progress looks stale
 
-Progress comes from tile observations and accepted activity reports. The map can change before the
-server sees its next tile. Check that **Report my activity** and **Share tiles** are enabled for the
-server template you are painting.
+The server learns about canvas changes through tile observations and painting reports. A change can appear on Wplace before the server records it.
 
-A coverage gap means the server has not observed every relevant source pixel. It does not mean the
-template is complete or broken. Give an active server time to scan, then refresh the relevant
-template or dashboard view.
+For shared work, check **Report my activity** and **Share tiles** in Settings. Also check that your token allows reporting.
 
-## Painters or claims do not show
+A coverage gap means some pixels have not been observed. It is not evidence that the artwork is complete.
 
-Check **Share where I am** on the sending tab and **Show other painters** on the receiving tab. The
-Painters drawer is scoped to the viewport, so someone elsewhere on the server may count online but
-not appear in the nearby list.
+## Painters or claims are missing
 
-A **read** token can view work but cannot write a claim. Claims also expire after 30 days without an
-authenticated owner connection.
+On the sending tab, check **Share where I am**. On the receiving tab, check **Show other painters** and the separate viewport and claim switches.
 
-## The server fails to start
+The Painters drawer lists people near your viewport. Its online total can include people elsewhere on the same server.
 
-- Confirm that only one backend owns the database.
-- Check the database connection points at a writable primary.
-- For SQLite, use local or block-backed storage with working POSIX locks.
-- For PostgreSQL, use a direct or session-pooled connection, not transaction pooling.
-- Check the migration error before changing files. Modified migration checksums fail closed.
-- Confirm that backend and frontend share the expected object storage settings.
+Creating claims requires a Wplace login, a server with painter presence, and a report or administrator token. Claims expire after 30 days without renewal from an authenticated owner connection.
 
-Use the [self-hosting reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/self-hosting.md)
-for exact adapter settings.
+## A container fails to start
+
+Read its logs before changing configuration.
+
+| Error area | Check |
+| --- | --- |
+| Database ownership | Only one active backend uses this database. |
+| PostgreSQL or MariaDB connection | The host is reachable and writable; credentials and TLS settings match. |
+| PostgreSQL pooling | Use a direct connection or session pooling, not transaction pooling. |
+| SQLite lock or permissions | Storage supports POSIX locks and is writable by UID/GID 1000. |
+| Object storage | The bucket exists and credentials permit the required operations. |
+| Migration checksum or incomplete migration | Preserve the error and backup. Do not edit migration files to bypass it. |
+
+See the appropriate [stack guide](Docker-Compose-stacks) for its parameters.
 
 ## An upgrade failed
 
-Do not use an application-only rollback after a schema migration. Restore the pre-upgrade database
-and its matching object backup, then start the previous pinned image. See
-[Deployment and upgrades](Deployment-and-upgrades).
+If migrations changed the database, an older image alone may not recover it. Follow the [rollback procedure](Deployment-and-upgrades#rollback) using matching database and object backups.
 
-## Reporting a bug
+## Report a bug
 
-Use the [issue forms](https://github.com/mia-riezebos/Caelestis/issues/new/choose) for a reproducible
-bug. Include the userscript or server version, browser, expected result, actual result, and the
-smallest safe reproduction. Remove access tokens, URLs that should stay private, user data, and
-unrelated browser-console output.
+[Open a bug report](https://github.com/mia-riezebos/Caelestis/issues/new/choose) with the version, browser, steps, expected result, and actual result.
 
-![The debug logging and performance profiling controls.](images/settings/diagnostics.png)
+For userscript problems, enable **Settings → Diagnostics → Debug logging**, reproduce the issue, and collect the relevant console output.
+
+![The Debug logging switch.](images/settings/diagnostics.png)
+
+Remove tokens and private data before posting. A focused screenshot or short recording helps when the problem is visual.

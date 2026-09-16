@@ -1,49 +1,40 @@
 # Userscript guide
 
-Caelestis runs inside Wplace. It adds a template library, overlay controls, colour-work navigation,
-progress drawers, and server connections to the map.
+The userscript adds Caelestis to Wplace. Use the panel to manage templates and settings, and the map controls while painting.
 
-## Basic use
+If this is your first visit, [install the userscript](Install-the-userscript) and [place a template](Getting-started).
 
-1. Open the Caelestis panel from the map controls.
-2. Find or import a template.
-3. Place it, then adjust the overlay settings.
-4. Pick a Wplace colour and move through the remaining work.
-5. Open progress when you need the remaining work by colour, folder, or template.
+## Find a control
 
-The panel holds the template library, settings, appearance controls, filters, and the work drawers.
-The map rail offers quick controls for the current template, colour work, mismatch markers, other
-painters, and claims.
-
-Need the script first? Follow [Install the userscript](Install-the-userscript).
-
-![The display menu for a placed template, over the Wplace map.](images/overlay/template-display-menu.png)
-
-## Pages by task
-
-| Need | Guide |
+| Where | What is there |
 | --- | --- |
-| Import, organise, place, update, or export artwork | [Templates](Templates) |
-| Change the overlay or find paint work | [Overlay and painting](Overlay-and-painting) |
-| Read progress or work with other painters | [Progress and collaboration](Progress-and-collaboration) |
-| Connect servers, change privacy choices, or rebind keys | [Settings and shortcuts](Settings-and-shortcuts) |
-| Read server-backed work in a browser | [Dashboard](Dashboard) |
+| Template panel | Your template tree, search, filters, sorting, and template actions. |
+| Panel header | Popout, Appearance, and Settings. |
+| Map button rail | Painting, overlay, painter, and claim controls. Hover a button to read its label. |
+| `Shift+/` | Keyboard reference showing your current bindings. There is no keyboard-reference button on the rail. |
 
-## Template stores
+![The template display controls beside a placed overlay.](images/overlay/template-display-menu.png)
 
-Local templates live in this browser. Server templates come from the Caelestis server you connect.
-Caelestis also reads Wplace's personal and alliance template stores, while keeping its own folders
-and server data separate. This lets you work with native Wplace templates without giving up the
-organisation tools here.
+## Choose a guide
 
-![The template tree with its sort menu open.](images/templates/sort-and-filter.png)
+| Task | Guide |
+| --- | --- |
+| Import, move, organise, replace, or export artwork | [Templates](Templates) |
+| Adjust pixel appearance or find remaining work | [Overlay and painting](Overlay-and-painting) |
+| Read progress, find painters, or draw claims | [Progress and collaboration](Progress-and-collaboration) |
+| Connect a shared template library | [Connect to a server](Connect-to-a-server) |
+| Change notifications, sharing, or keys | [Settings and shortcuts](Settings-and-shortcuts) |
 
-## Data sharing
+## Where templates live
 
-`Report my activity` and `Share tiles` are separate settings. When enabled, they send data only for
-areas covered by server templates, and only to the server that provides those templates. Presence is
-another choice. It shares your viewport and drafts only while the tab is open.
+**Local** templates stay in this browser. Export anything you want to keep before clearing browser storage.
 
-See [Settings and shortcuts](Settings-and-shortcuts) before changing any of those choices.
+**Server** templates belong to the connected server. Other people with access to that server can use them too.
 
-![The sharing controls in Caelestis Settings.](images/settings/sharing.png)
+Caelestis also reads Wplace's **personal** and **alliance** templates. These remain separate from Caelestis local and server storage.
+
+## Sharing
+
+You choose whether to report painting, share fetched tiles, and show your viewport or drafts to other painters. These are separate switches in [Settings](Settings-and-shortcuts#sharing-and-painters).
+
+Painting and tile reports go only to servers whose templates cover that part of the map.

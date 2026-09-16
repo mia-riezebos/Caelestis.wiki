@@ -1,56 +1,57 @@
 # Progress and collaboration
 
-Server templates record which pixels are correct, missing, or mismatched. Local templates can guide
-painting, but they do not create a shared progress record.
+Caelestis compares template colours with the canvas to show what is complete and what still needs work. A connected server shares those observations with other painters.
 
-## Read progress
+## Read a template's progress
 
-Open progress on a template, folder, or server to see completed, unpainted, and mismatched pixels.
-The colour breakdown shows where a particular Wplace colour still has work. Sort it by palette,
-name, completion, pixels left, mismatches, unpainted pixels, or size.
+In the template panel, expand a row's progress. Open **Show colour progress** for the per-colour breakdown.
 
-The server remains the shared source of truth. Caelestis keeps local counters responsive while
-reports and tile observations settle. Coverage can be incomplete while the server waits for a tile
-scan, so a percentage is not proof that every source pixel has been checked.
+The counts separate correct, mismatched, and unpainted pixels. You can inspect a template, folder, or server.
 
-![A server template page with its progress meter and map view.](images/dashboard/template.png)
+![Expanded userscript progress with its counts and colour breakdown.](images/progress/template-progress.png)
 
-## Finished, frozen, and regression states
+Server progress depends on received tile observations and reports. A coverage gap means some of the canvas has not been observed yet.
 
-- **Finished** means the template is marked complete.
-- **Timelapse frozen** keeps the historical playback at a chosen endpoint.
-- **Regression or grief warning** means a sustained loss of correct pixels. It does not fire for one
-  ordinary mismatch.
+The [dashboard](Dashboard) shows shared progress and history outside Wplace.
 
-Administrators can dismiss a resolved grief alert. A later loss can create a new alert.
+## Finished, frozen, and warnings
 
-![Timelapse playback controls on a server template page.](images/dashboard/timelapse.png)
+Server administrators can open a template's actions menu and choose **Mark as…**.
 
-## Favourites are not region claims
+| State | Meaning |
+| --- | --- |
+| Finished | Marks the template as finished and stops ordinary work reporting for it. |
+| Frozen | Keeps its timelapse at the chosen endpoint instead of continuing the recording. |
+| Regression or grief warning | Reports a loss of correct pixels; sustained-grief alerts track continuing damage. |
 
-Favourite a template when you want it in your own work drawer. It is a saved preference about what
-you plan to paint. A region claim is an actual area on the map. The two are intentionally separate,
-so saving a favourite never blocks a location and drawing a claim never creates a favourite.
+![The server template's Mark as menu with Finished and Frozen options.](images/templates/lifecycle.png)
 
-## Work with painters
+Marking a template **Finished** also freezes its timelapse. To resume recording, clear **Finished**, then clear **Frozen**. Reopening alone does not thaw it.
 
-When **Share where I am** is enabled, Caelestis can show painters near your viewport. A painter may
-share a browsing viewport, drafted pixels, and region claims. Hover a nearby item to read its name.
-Use **Fly to** from the Painters drawer to move to someone who has shared a viewport.
+An administrator can use **Dismiss grief alert** when an alert has been dealt with.
 
-The drawer lists people near the part of the map you are viewing. Its total can include other people
-on the same server who are not nearby. Use the rail or Settings to hide everyone, only viewports, or
-only claims.
+## Favourites
+
+Use **Favourite** in a template's actions menu to save it in your work list. Use **Unfavourite** to remove it.
+
+A favourite does not reserve any map space. Use a region claim to show where you intend to work.
+
+## Nearby painters
+
+Enable **Share where I am** in Settings to share your viewport and draft pixels while the tab is open. Enable **Show other painters** to see other people's shared activity.
+
+The Painters drawer lists people near your viewport. Its online total can include people elsewhere on the server. **Fly to** moves the map to a painter's shared viewport.
+
+[Sharing settings](Settings-and-shortcuts#sharing-and-painters) let you control viewports and claims separately.
 
 ## Draw a region claim
 
-Open claim mode from the rail or its shortcut. It is a map editor with selection, direct selection,
-lasso, pen, pencil, paintbrush, eraser, rectangle, ellipse, and hand tools. Hold or right-click a
-drawer tool to choose related tools. Save writes the current set of claims. Cancel leaves the saved
-claims unchanged.
+Sign in to Wplace and connect with a report or administrator token. The server must support painter presence. Open claim mode from the map rail, or press its assigned shortcut, `M` by default.
 
-Claims can overlap templates but do not require one. They route to eligible connected servers and
-expire after 30 days without renewal from an authenticated owner connection. This prevents abandoned
-areas becoming permanent reservations.
+Choose a drawing tool, then draw the area you intend to paint. The editor has shape, pen, pencil, brush, selection, lasso, eraser, and hand tools. Hold or right-click a grouped tool to open its alternatives.
 
-![The claim editor with shape tools, selection state, and Save claims control.](images/collaboration/claim-editor.png)
+![The claim editor before drawing, with its tools on the left and Save claims at the top.](images/collaboration/claim-editor.png)
+
+Click **Save claims** to save the current regions. **Cancel** discards the edits.
+
+Claims are map regions, not template assignments. They can cross template boundaries. They expire after 30 days without renewal from an authenticated owner connection.

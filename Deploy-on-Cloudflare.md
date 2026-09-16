@@ -1,109 +1,137 @@
 # Deploy on Cloudflare
 
-This deploys the Caelestis backend and dashboard as two Cloudflare Workers. Start from a fork. The
-checked-in `wrangler.toml` files belong to the official deployment. The self-hosted examples use
-your own names and `workers.dev`, so a custom domain is not required.
+This guide deploys two Workers in your Cloudflare account: the backend and the dashboard. The backend uses D1, R2, and Durable Objects.
 
-## Deploy the backend and dashboard
+Use the self-hosted configuration examples. The normal `wrangler.toml` files contain the project's own deployment settings.
 
-1. Fork [Caelestis](https://github.com/mia-riezebos/Caelestis), then work from your fork.
+## Requirements
 
-   ![The GitHub Fork button on the Caelestis repository.](images/install/github-fork.png)
+You need a Cloudflare account with Workers, D1, R2, and Analytics Engine available, plus Git, Node.js, and pnpm. Use the Node version in the repository's `Dockerfile` and the pnpm version in `package.json`.
 
-2. Clone your fork, install dependencies, and build the apps.
+A fork is useful if you plan to maintain code changes. It is not required for manual deployment.
 
-   ~~~sh
-   git clone https://github.com/YOUR_ACCOUNT/Caelestis.git
-   cd Caelestis
-   pnpm install
-   pnpm build
-   ~~~
+## 1. Download and build
 
-   ![The GitHub Code menu with the HTTPS clone address.](images/install/github-clone.png)
+~~~sh
+git clone https://github.com/mia-riezebos/Caelestis.git
+cd Caelestis
+corepack enable
+pnpm install --frozen-lockfile
+pnpm build
+~~~
 
-3. Sign in to the Cloudflare account that will own the Workers, D1 database, and R2 bucket.
+Run the remaining commands from the repository root. Cloudflare is the default frontend build target; do not set `CAELESTIS_TARGET=node` for this build.
 
-   ~~~sh
-   pnpm exec wrangler login
-   ~~~
+## 2. Sign in and create storage
 
-   ![Cloudflare's Wrangler login command reference.](images/install/cloudflare-login.png)
+~~~sh
+pnpm --dir apps/backend exec wrangler login
+~~~
 
-4. Create a D1 database and R2 bucket. Pick names that are unique in your Cloudflare account.
+Complete the authorization in your browser for the account that will own this server.
 
-   ~~~sh
-   pnpm exec wrangler d1 create caelestis-YOUR_NAME
-   pnpm exec wrangler r2 bucket create caelestis-YOUR_NAME-blobs
-   ~~~
+Choose your own resource names. The examples below use `my-caelestis`:
 
-   Copy the D1 database ID from the first command. You will add it to the backend configuration.
+~~~sh
+pnpm --dir apps/backend exec wrangler d1 create my-caelestis
+pnpm --dir apps/backend exec wrangler r2 bucket create my-caelestis-blobs
+~~~
 
-   ![Cloudflare's D1 create command reference.](images/install/cloudflare-d1.png)
+Save the D1 `database_id` printed by the first command.
 
-   ![Cloudflare's R2 bucket create command reference.](images/install/cloudflare-r2.png)
+## 3. Configure both Workers
 
-5. Copy the self-hosted Worker configurations. Replace the example Worker, database, and bucket
-   names. Put the D1 ID into `database_id`. Use the same backend Worker and R2 bucket names in the
-   frontend file. Generate a UUIDv7 for `SERVER_ID` and replace the example value.
+~~~sh
+cp apps/backend/wrangler.self-hosted.example.toml apps/backend/wrangler.self-hosted.toml
+cp apps/frontend/wrangler.self-hosted.example.toml apps/frontend/wrangler.self-hosted.toml
+npx --yes uuid@latest v7
+~~~
 
-   ~~~sh
-   cp apps/backend/wrangler.self-hosted.example.toml apps/backend/wrangler.self-hosted.toml
-   cp apps/frontend/wrangler.self-hosted.example.toml apps/frontend/wrangler.self-hosted.toml
-   npx --yes uuid@latest v7
-   ~~~
+Use the generated UUID for `SERVER_ID`.
 
-   ![The backend self-hosted Wrangler configuration with D1 and R2 bindings.](images/install/cloudflare-backend-config.png)
+Edit `apps/backend/wrangler.self-hosted.toml`:
 
-   ![The frontend self-hosted Wrangler configuration with the backend service binding.](images/install/cloudflare-frontend-config.png)
+| Field | Example or value |
+| --- | --- |
+| `name` | `my-caelestis-backend` |
+| R2 `bucket_name` | `my-caelestis-blobs` |
+| D1 `database_name` | `my-caelestis` |
+| D1 `database_id` | The ID returned when you created the database. |
+| Analytics Engine `dataset` | A name for this server, such as `my_caelestis_metrics`. |
+| `vars.SERVER_ID` | Your generated UUIDv7. |
+| `vars.SERVER_NAME` | The display name for your server. |
+| `vars.SEASON` | The Wplace canvas season you use. |
 
-6. Set the backend administrator secret, apply its D1 migrations, then deploy the backend. Wrangler
-   prompts for the secret and prints the new Worker URL.
+Keep the Durable Object bindings and migration declarations from the example.
 
-   ~~~sh
-   pnpm --dir apps/backend exec wrangler secret put ADMIN_TOKEN --config wrangler.self-hosted.toml
-   pnpm --dir apps/backend exec wrangler d1 migrations apply DB --remote --config wrangler.self-hosted.toml
-   pnpm --dir apps/backend exec wrangler deploy --config wrangler.self-hosted.toml
-   ~~~
+Edit `apps/frontend/wrangler.self-hosted.toml`:
 
-   Keep the administrator secret somewhere private. You need it once to create the dashboard token.
+| Field | Value |
+| --- | --- |
+| `name` | `my-caelestis-frontend` |
+| Service binding `service` | Your backend Worker name, here `my-caelestis-backend`. |
+| R2 `bucket_name` | The same bucket as the backend. |
 
-   ![The backend configuration with its Worker, D1, and R2 bindings.](images/install/cloudflare-backend-config.png)
+Keep `workers_dev = true` to use Cloudflare's generated URLs without a custom domain.
 
-7. Create a read token for the dashboard. Follow [Install the userscript](Install-the-userscript) if
-   needed. In its Settings, add the backend Worker's `workers.dev` origin, paste `ADMIN_TOKEN`, and
-   create a **Read** token named `Dashboard`. Copy the one-time value. Disconnect that bootstrap
-   entry when you are done.
+## 4. Deploy the backend
 
-   ![The access-token controls, with the Read scope and Create button visible.](images/settings/access-tokens.png)
+Generate and securely save an administrator token:
 
-8. Store that read token as the frontend secret, then deploy the frontend. The frontend deployment
-   comes second because it binds directly to the backend Worker.
+~~~sh
+openssl rand -hex 32
+~~~
 
-   ~~~sh
-   pnpm --dir apps/frontend exec wrangler secret put CAELESTIS_READ_TOKEN --config wrangler.self-hosted.toml
-   pnpm --dir apps/frontend exec wrangler deploy --config wrangler.self-hosted.toml
-   ~~~
+Store it as a Worker secret. Paste it at Wrangler's prompt, not into the configuration file:
 
-   ![The frontend configuration using the backend Worker service binding.](images/install/cloudflare-frontend-config.png)
+~~~sh
+pnpm --dir apps/backend exec wrangler secret put ADMIN_TOKEN --config wrangler.self-hosted.toml
+~~~
 
-9. Open the frontend `workers.dev` URL printed by Wrangler. It is your dashboard URL.
+If Wrangler asks to create the Worker, use the name from your self-hosted configuration.
 
-   ![A Caelestis dashboard with server folders and template progress.](images/dashboard/home.png)
+Apply the database migrations, then deploy:
 
-## Optional: connect the userscript
+~~~sh
+pnpm --dir apps/backend exec wrangler d1 migrations apply DB --remote --config wrangler.self-hosted.toml
+pnpm --dir apps/backend exec wrangler deploy --config wrangler.self-hosted.toml
+~~~
 
-1. In Wplace, open Caelestis **Settings** and add the backend Worker's `workers.dev` origin. Do not
-   add `/backend` yourself unless you are using a complete endpoint from a server owner.
+Save the backend's `workers.dev` URL.
 
-   ![An example workers.dev address entered beside the Add button, with both outlined in orange.](images/settings/connection-add-worker-address.png)
+## 5. Create the dashboard token
 
-2. Expand the new entry if needed, paste a read or report token, and click **Connect**.
-   An already connected server shows **Update** instead.
+In the [userscript](Install-the-userscript), open **Settings** and add the backend's `workers.dev` address.
 
-   ![A masked example token beside the Connect button, with both outlined in orange.](images/settings/connection-enter-token.png)
+![An example backend Worker address beside Add. Use the URL Wrangler printed for your Worker.](images/settings/connection-add-worker-address.png)
 
-3. Open the panel again. Server templates appear under the server name beside your local templates.
+Connect with the administrator token you just created. In that server's **Access tokens**, enter `Dashboard`, select **Read**, and click **Create**.
 
-   ![Local and server template groups in the Caelestis panel.](images/overview/templates-and-overlay.png)
+![Token creation with Dashboard entered as the label and Read selected.](images/settings/create-read-token.png)
 
-See [Authentication and tokens](Authentication-and-tokens) before sharing tokens with other people.
+Copy the new token when it appears. You cannot retrieve its value later.
+
+![The one-time token result and Copy control. The token value is concealed.](images/settings/copy-new-token.png)
+
+## 6. Deploy the dashboard
+
+Store the new read token in the frontend Worker:
+
+~~~sh
+pnpm --dir apps/frontend exec wrangler secret put CAELESTIS_READ_TOKEN --config wrangler.self-hosted.toml
+pnpm --dir apps/frontend exec wrangler deploy --config wrangler.self-hosted.toml
+~~~
+
+Open the frontend URL printed by Wrangler. A new server has no templates yet.
+
+![The dashboard's initial No templates yet state.](images/dashboard/empty-server.png)
+
+The frontend reads the backend through its Worker service binding. The read token stays on the server; dashboard visitors do not enter it.
+
+## Connect painters
+
+Create a **Report** token for each painter through [Access tokens](Authentication-and-tokens#create-a-token). Give them the backend URL and their token.
+
+They can then follow [Connect to a server](Connect-to-a-server). Keep the administrator token for administration, not everyday painting.
+
+For a private dashboard, restrict access to the frontend with your own access-control layer.

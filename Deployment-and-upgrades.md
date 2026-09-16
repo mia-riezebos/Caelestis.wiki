@@ -1,57 +1,91 @@
 # Deployment and upgrades
 
-Run the same tested backend and frontend version pair together. Server releases publish image digests,
-migration checksums, a Helm chart, app versions, the source commit, and SHA256SUMS.
+Update the backend and frontend together. Use the image references from one server release, or build both from the same checkout.
 
-## Docker Compose updates
+## Before an update
 
-Before an upgrade:
+Stop application writes and take a matching database-and-object backup. Save the current image references or source commit with it.
 
-1. Stop writes and take a consistent database and object backup.
-2. Set the new image references in **.env**.
-3. Pull and start the new containers with the same environment and volumes.
+[Storage and backups](Storage-and-backups) explains what each stack needs.
+
+## Docker from source
+
+From the checkout, with the same Compose files you normally use:
+
+~~~sh
+docker compose stop backend frontend
+~~~
+
+Take the backup, then update to the source version you intend to run. Build and start both applications:
+
+~~~sh
+docker compose up --build -d --wait
+docker compose ps
+docker compose logs --tail=100 backend frontend
+~~~
+
+Do not change database or object-storage adapters as part of a normal version update.
+
+## Docker with release images
+
+After the backup, put the new matching image references in `.env`. Then run:
 
 ~~~sh
 docker compose pull
 docker compose up -d --no-build --wait
+docker compose ps
 ~~~
 
-The backend takes ownership before it applies migrations or accepts traffic. Keep only one backend
-active while this happens.
+Keep any database and S3 overlays in the file list. See [Container images](Container-images) for finding the references.
 
-## Helm updates
+The backend acquires ownership and applies migrations before accepting traffic.
 
-Pin the chart version and image tags. For a planned schema change, run the migration phase with all
-application replicas stopped:
+## Helm
+
+Update `my-values.yaml` with the new image pair. For a separate migration phase using the chart checkout:
 
 ~~~sh
-helm upgrade caelestis CHART --version CHART_VERSION -f my-values.yaml \
-  --set replicaCount=0,migration.enabled=true --wait --wait-for-jobs --timeout 15m
-helm upgrade caelestis CHART --version CHART_VERSION -f my-values.yaml \
-  --set replicaCount=1,migration.enabled=false --wait --timeout 10m
+helm upgrade caelestis deploy/helm/caelestis \
+  --namespace caelestis -f my-values.yaml \
+  --set replicaCount=0,migration.enabled=true \
+  --wait --wait-for-jobs --timeout 15m
+
+helm upgrade caelestis deploy/helm/caelestis \
+  --namespace caelestis -f my-values.yaml \
+  --set replicaCount=1,migration.enabled=false \
+  --wait --timeout 10m
 ~~~
 
-The migration Job uses the same image, storage, credentials, and ownership checks as the application.
+Use the same chart version, namespace, values, storage, and Secrets in both commands. For a published chart, replace the local path with its pinned chart reference.
 
-## Roll back safely
+## Cloudflare
 
-Migrations have no automatic down direction. A Helm rollback changes the application image but does
-not reverse database changes. Roll back by restoring the database and matching object backup you took
-before the upgrade, then start the previous pinned image.
+Keep your self-hosted configuration and secrets. Build the new source, apply backend D1 migrations, and deploy the backend before the frontend:
 
-For SQLite and filesystem storage, stop the application before copying data. For PostgreSQL and S3,
-back up both while writes are stopped. A database-only backup does not restore the application objects.
+~~~sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm --dir apps/backend exec wrangler d1 migrations apply DB --remote --config wrangler.self-hosted.toml
+pnpm --dir apps/backend exec wrangler deploy --config wrangler.self-hosted.toml
+pnpm --dir apps/frontend exec wrangler deploy --config wrangler.self-hosted.toml
+~~~
 
-## Verify after deployment
+Review release-specific migration instructions before running these commands. A Worker rollback does not restore D1 or R2 data.
 
-- Open the dashboard and confirm its readiness endpoint is healthy.
-- Connect one userscript with a read or report token.
-- Check that a template, shared progress, and WebSocket updates load.
-- Keep the backup until the upgrade has been observed under normal use.
+## Check the result
 
-![A dashboard home page after a server has loaded templates and progress.](images/dashboard/home.png)
+Open the dashboard and a known template. Confirm its artwork and progress load. Connect the userscript and check that shared updates arrive.
 
-The [stack testing reference](https://github.com/mia-riezebos/Caelestis/blob/main/docs/stack-testing.md)
-describes the release matrix and upgrade checks.
+For Docker, also check readiness:
 
-See [Container images](Container-images) for Compose image pairs and registry references.
+~~~sh
+curl --fail http://localhost:3000/health/ready
+~~~
+
+Use your configured port if it differs.
+
+## Rollback
+
+Database migrations do not have an automatic reverse operation. Starting an old image against a migrated database can fail.
+
+Stop the application, restore the pre-update database and matching objects, then start the previous version. A Helm rollback alone does not restore the database.

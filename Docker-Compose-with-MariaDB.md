@@ -1,50 +1,60 @@
 # MariaDB Docker stack
 
-This stack runs MariaDB 11.8 beside the Caelestis backend and dashboard. Use it when MariaDB is the
-database you already operate.
+Runs the backend, dashboard, and MariaDB 11.8 on one Docker host. Artwork and tile objects stay in the `objects` volume.
 
-## Compose files
+## Setup
 
-Use the base file and MariaDB overlay together.
+Complete the checkout and common `.env` settings in [Run with Docker](Run-with-Docker#1-download-caelestis). Before starting, generate a database password:
 
 ~~~sh
-docker compose -f compose.yaml -f deploy/compose/mariadb.yaml \
-  up --build -d --wait
+openssl rand -hex 32
 ~~~
 
-The overlay sets the backend's MariaDB connection. Do not also set `DB_ADAPTER`, `MARIADB_HOST`, or
-`MARIADB_PASSWORD` by hand in `.env`.
+Add it to `.env`:
 
-## Required configuration
+~~~dotenv
+MARIADB_PASSWORD=replace-with-the-generated-password
+~~~
 
-| Variable | Purpose |
-| --- | --- |
-| `ADMIN_TOKEN` | Private bootstrap administrator token. |
-| `CAELESTIS_READ_TOKEN` | Different private token used by the dashboard. |
-| `SEASON` | Current Wplace season. |
-| `MARIADB_PASSWORD` | Password for the private `caelestis` MariaDB user. |
+Start the stack:
 
-Generate the two Caelestis tokens separately with `openssl rand -hex 32`.
+~~~sh
+docker compose -f compose.yaml -f deploy/compose/mariadb.yaml up --build -d --wait
+docker compose -f compose.yaml -f deploy/compose/mariadb.yaml ps
+~~~
 
-## What persists
+Open [http://localhost:3000](http://localhost:3000). The [Docker guide](Run-with-Docker#4-open-the-dashboard) shows the initial dashboard and userscript connection steps.
 
-| Data | Compose volume | Keep it for |
+## Parameters
+
+| Variable | Required | Purpose |
 | --- | --- | --- |
-| MariaDB records and coordinator state | `mariadb` | Shared templates, progress, tokens, and jobs. |
-| Filesystem application objects | `objects` | Artwork, tile blobs, and social images. |
-| Application local files | `data` | Data that stays with this Compose project. |
+| `ADMIN_TOKEN` | Yes | Bootstrap administrator token. |
+| `CAELESTIS_READ_TOKEN` | Yes | Separate dashboard read token. |
+| `SEASON` | Set explicitly | The Wplace canvas season. |
+| `MARIADB_PASSWORD` | Yes | Password for the `caelestis` database user. |
 
-Back up the MariaDB database and `objects` together. See [Storage and backups](Storage-and-backups).
+The overlay supplies the backend's MariaDB connection and adapter settings. MariaDB listens on port 3306 inside the Compose network; the file does not publish it.
+
+This stack targets MariaDB 11.8. It does not imply support for MySQL or PlanetScale.
+
+## Volumes
+
+| Volume | Contents |
+| --- | --- |
+| `mariadb` | MariaDB database, including progress, tokens, and coordinator state. |
+| `objects` | Template artwork, tile blobs, and social images. |
+| `data` | Backend local files and cache; not the MariaDB database. |
+
+Back up `mariadb` and `objects` together. See [Storage and backups](Storage-and-backups).
 
 ## Operations
 
 ~~~sh
-docker compose -f compose.yaml -f deploy/compose/mariadb.yaml ps
 docker compose -f compose.yaml -f deploy/compose/mariadb.yaml logs -f
 docker compose -f compose.yaml -f deploy/compose/mariadb.yaml down
 ~~~
 
-Caelestis keeps one ownership session with a writable MariaDB primary. Run one backend. If that
-session disconnects, the backend stops instead of accepting writes against an uncertain owner.
+Run one backend. It holds an ownership lock through its database connection and stops if that connection is lost.
 
-Add [S3 object storage](S3-object-storage) when objects should not live on the Docker host.
+For updates, follow [Deployment and upgrades](Deployment-and-upgrades). To use MinIO or an external bucket, see [S3 object storage](S3-object-storage).

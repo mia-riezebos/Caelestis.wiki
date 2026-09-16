@@ -1,52 +1,61 @@
 # Install the userscript
 
-Caelestis runs in a desktop browser through a userscript manager. Install a manager first, then
-install the current script from the latest GitHub release.
+Install a userscript manager in your browser, then add Caelestis from GitHub. The example below uses Violentmonkey.
 
-## Install
+## 1. Install a userscript manager
 
-1. Install a userscript manager. [Violentmonkey](https://violentmonkey.github.io/) and
-   [Tampermonkey](https://www.tampermonkey.net/) both work. This example uses Violentmonkey.
+Choose [Violentmonkey](https://violentmonkey.github.io/get-it/) or [Tampermonkey](https://www.tampermonkey.net/) and follow its link for your browser.
 
-   ![Violentmonkey in the Chrome Web Store, with the Add to Chrome button visible.](images/install/userscript-manager.png)
+Use the extension store's install button and approve the browser's confirmation.
 
-2. Open [Caelestis releases](https://github.com/mia-riezebos/Caelestis/releases). Open the release
-   marked **Latest**.
+![Violentmonkey's extension-store page with Add to Chrome visible.](images/install/userscript-manager.png)
 
-   ![The Caelestis release list with the latest userscript release selected.](images/install/github-latest-release.png)
+On Chromium browsers, open the manager's details in the browser's Extensions page and enable **Allow user scripts** if present. Older versions may require extension developer mode instead. [Tampermonkey documents the Chromium setting here](https://www.tampermonkey.net/faq.php#Q209).
 
-3. Under **Assets**, click `caelestis.user.js`. Your userscript manager opens its install screen.
-   Approve that screen.
+![Allow user scripts enabled in the extension's browser settings.](images/install/allow-user-scripts.png)
 
-   ![The latest release assets, including caelestis.user.js.](images/install/github-release-asset.png)
+Greasy Fork is a script directory, not a userscript manager. Caelestis releases are on GitHub.
 
-4. Open [Wplace](https://wplace.live) or reload an existing tab. Open the Caelestis panel from the
-   map controls.
+## 2. Open the latest release
 
-   ![The Caelestis panel beside the Wplace map.](images/overview/templates-and-overlay.png)
+Open [the latest Caelestis release](https://github.com/mia-riezebos/Caelestis/releases/latest). Look for the userscript release marked **Latest**.
 
-## Optional: connect a server
+![A Caelestis userscript release with the Latest badge.](images/install/github-latest-release.png)
 
-You can use local templates without a server. Connect one for shared templates, progress, painters,
-or claims.
+## 3. Open the script asset
 
-1. Open **Settings** in the Caelestis panel.
+Under **Assets**, click `caelestis.user.js`. Choose the script file, not **Source code**.
 
-   ![The Settings gear outlined in orange in the Caelestis panel header.](images/settings/connection-open-settings.png)
+![The caelestis.user.js asset outlined in orange.](images/install/github-release-asset.png)
 
-2. Enter the server's site origin and click **Add**. For example, enter
-   `https://caelestis.mia.cx`, not a copied API path. Use your server owner's address. Caelestis normally adds `/backend`.
+## 4. Confirm the installation
 
-   ![A server address entered beside the Add button, with both outlined in orange.](images/settings/connection-add-address.png)
+Your userscript manager opens an installation page. Check that the script is **Caelestis** and its matching site is `https://wplace.live/*`. Click **Install**.
 
-3. Expand the new server if needed. Paste its access token if it asks for one, then click **Connect**.
-   An already connected server shows **Update** instead.
+![Violentmonkey's Caelestis installation page, with Install outlined in orange.](images/install/confirm-install.png)
 
-   ![A masked example token beside the Connect button, with both outlined in orange.](images/settings/connection-enter-token.png)
+## 5. Open Wplace
 
-See [Connect to a server](Connect-to-a-server) for the same flow with more detail.
+Open [Wplace](https://wplace.live), or reload it if it was already open. Click the Caelestis button among the map controls to open the panel.
 
-## Next
+![The Caelestis map button outlined in orange.](images/install/open-panel.png)
 
-Start with [Getting started](Getting-started), then use [Templates](Templates) when you want to
-import and place artwork.
+Follow [Getting started](Getting-started) to import and place your first template.
+
+## Optional: connect to a server
+
+Local templates work without a server. For a group's shared artwork, ask its owner for the server address and a token.
+
+Open **Settings** in the panel header.
+
+![The Settings gear outlined in orange.](images/settings/connection-open-settings.png)
+
+Enter the owner's server address and click **Add**.
+
+![An example address and the Add button.](images/settings/connection-add-address.png)
+
+Expand the server if needed. Paste the token and click **Connect**. A connected server shows **Update** when changing its token.
+
+![The access-token field beside Connect. The masked value is an example.](images/settings/connection-enter-token.png)
+
+[Connect to a server](Connect-to-a-server) has the full connection instructions.

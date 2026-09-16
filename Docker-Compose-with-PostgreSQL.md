@@ -1,55 +1,62 @@
 # PostgreSQL Docker stack
 
-This stack runs PostgreSQL beside the Caelestis backend and dashboard. Use it when you want a
-database server without moving the application into Kubernetes.
+Runs the backend, dashboard, and PostgreSQL 17 on one Docker host. Artwork and tile objects stay in the `objects` volume.
 
-## Compose files
+## Setup
 
-Use the base file and PostgreSQL overlay together.
+Complete the checkout and common `.env` settings in [Run with Docker](Run-with-Docker#1-download-caelestis). Before starting, generate a database password:
 
 ~~~sh
-docker compose -f compose.yaml -f deploy/compose/postgres.yaml \
-  up --build -d --wait
+openssl rand -hex 32
 ~~~
 
-The overlay configures the backend for PostgreSQL. Do not also set `DB_ADAPTER`, `PGHOST`, or
-`PGPASSWORD` by hand in `.env`.
+Add it to `.env`:
 
-## Required configuration
+~~~dotenv
+POSTGRES_PASSWORD=replace-with-the-generated-password
+~~~
 
-Set these values in `.env` before starting.
+Start the stack:
 
-| Variable | Purpose |
-| --- | --- |
-| `ADMIN_TOKEN` | Private bootstrap administrator token. |
-| `CAELESTIS_READ_TOKEN` | Different private token used by the dashboard. |
-| `SEASON` | Current Wplace season. |
-| `POSTGRES_PASSWORD` | Password for the private `caelestis` PostgreSQL user. |
+~~~sh
+docker compose -f compose.yaml -f deploy/compose/postgres.yaml up --build -d --wait
+docker compose -f compose.yaml -f deploy/compose/postgres.yaml ps
+~~~
 
-Generate both Caelestis tokens separately with `openssl rand -hex 32`.
+Open [http://localhost:3000](http://localhost:3000). The [Docker guide](Run-with-Docker#4-open-the-dashboard) shows the initial dashboard and userscript connection steps.
 
-## What persists
+## Parameters
 
-| Data | Compose volume | Keep it for |
+| Variable | Required | Purpose |
 | --- | --- | --- |
-| PostgreSQL records and coordinator state | `postgres` | Shared templates, progress, tokens, and jobs. |
-| Filesystem application objects | `objects` | Artwork, tile blobs, and social images. |
-| Application local files | `data` | Data that stays with this Compose project. |
+| `ADMIN_TOKEN` | Yes | Bootstrap administrator token. |
+| `CAELESTIS_READ_TOKEN` | Yes | Separate dashboard read token. |
+| `SEASON` | Set explicitly | The Wplace canvas season. |
+| `POSTGRES_PASSWORD` | Yes | Password for the `caelestis` database user. |
 
-Back up the PostgreSQL database and `objects` from the same point in time. See
-[Storage and backups](Storage-and-backups).
+The overlay supplies the backend's PostgreSQL host, user, database, and adapter settings. It overrides the example's SQLite selection.
+
+PostgreSQL listens on port 5432 inside the Compose network. The file does not publish that port to the host.
+
+## Volumes
+
+| Volume | Contents |
+| --- | --- |
+| `postgres` | PostgreSQL database, including progress, tokens, and coordinator state. |
+| `objects` | Template artwork, tile blobs, and social images. |
+| `data` | Backend local files and cache; not the PostgreSQL database. |
+
+Back up `postgres` and `objects` together. See [Storage and backups](Storage-and-backups).
 
 ## Operations
 
-Use the same files for every command.
+Use both files for every command:
 
 ~~~sh
-docker compose -f compose.yaml -f deploy/compose/postgres.yaml ps
 docker compose -f compose.yaml -f deploy/compose/postgres.yaml logs -f
 docker compose -f compose.yaml -f deploy/compose/postgres.yaml down
 ~~~
 
-The database stays private to the Compose network. For remote access, put an HTTPS reverse proxy in
-front of the dashboard and forward WebSocket upgrades.
+`down` keeps the volumes. For updates, follow [Deployment and upgrades](Deployment-and-upgrades).
 
-For PostgreSQL managed by CNPG instead of Compose, use the [CNPG Docker stack](Docker-Compose-with-CNPG).
+To store artwork in MinIO, add `-f deploy/compose/s3.yaml` and configure its password. For an existing database managed by CNPG, use [CNPG Docker stack](Docker-Compose-with-CNPG).

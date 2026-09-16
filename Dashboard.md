@@ -1,43 +1,57 @@
 # Dashboard
 
-The dashboard is the browser view of a Caelestis server. It shows server templates and their shared
-history. Local-only templates do not appear there.
+The dashboard shows a server's published templates and their recorded progress. It does not show templates stored only in your browser.
 
-## Connect to a server
+Open the URL your server owner gives you, or visit [the official dashboard](https://caelestis.mia.cx).
 
-The official dashboard is [caelestis.mia.cx](https://caelestis.mia.cx). A private dashboard asks for
-the server URL and a token with read access. Use the same token you use in the userscript unless the
-server owner gave you a different read token.
+## Browse templates
 
-![The dashboard home page with folders, templates, and progress.](images/dashboard/home.png)
+The home page groups artwork by folder. Click a folder to browse its contents, or a template to open its page.
 
-## Browse the project
+![The dashboard home page with folders and template cards.](images/dashboard/home.png)
 
-The home page groups templates by folder. A folder page shows its own progress, colour breakdown,
-statistics, and child templates. A template page includes a link back to its position on Wplace.
+A template page shows its artwork, dimensions, position, and completion. **View on wplace** opens its location on the map.
 
-![A template page with its image, progress meter, and map view.](images/dashboard/template.png)
+![A template page with its progress bar, map, and View on wplace link.](images/dashboard/template.png)
 
-## Understand the charts
+## Compare the artwork with the canvas
 
-Dashboard statistics include progress, contribution totals, leaderboards, pace, and a contribution
-heatmap. Pace estimates depend on the selected history window and the data the server retained. A
-gap in observations stays a gap. Caelestis does not invent activity where it has no scan or report.
+Use **Template overlay** below the map to blend the target image with the observed canvas. Zoom or use the fit control to inspect the artwork.
 
-You can choose the people and pace windows shown in the chart. The dashboard streams supported live
-updates, but a server may still need time to observe newly changed canvas tiles.
-
-![The pace chart for a server template.](images/dashboard/pace.png)
-
-![The contribution heatmap and progress-by-colour list.](images/dashboard/colour-progress.png)
+The canvas view reflects tiles the server has observed. It may lag behind a recent change on Wplace.
 
 ## Play a timelapse
 
-Open a template page to play its recorded tile history. Scrub through the timeline, change playback
-speed, and return to live state. A frozen template ends at its chosen timelapse point. Missing
-history stays missing instead of being filled with guessed frames.
+Click the play button below the map. Use the timeline to choose a point in the recorded history, and the speed control to change playback speed.
 
-If a dashboard view cannot load, check the server address and token first. Then use
-[Troubleshooting](Troubleshooting).
+The **live** indicator identifies the current end of the timeline. A frozen template's recording ends at its saved freeze point.
 
-![The template timelapse controls.](images/dashboard/timelapse.png)
+![The play button outlined in orange, followed by playback speed, timeline, and live indicator.](images/dashboard/timelapse.png)
+
+## Read progress and pace
+
+**Progress & pace** combines the correct-pixel and mismatch history with painting-rate lines.
+
+Use **pace** to choose averaging windows, **who** to choose painters, and **range** to change the time shown. The completion estimate has its own history-window selector.
+
+![The complete Progress & pace chart, including its legend, selectors, range buttons, and timeline.](images/dashboard/pace.png)
+
+An estimate depends on the observed activity in that window. It changes when the painting rate changes.
+
+## Contributions
+
+The leaderboard lists recorded painter contributions. The contribution heatmap groups activity by day; hover a day to inspect it.
+
+![The contribution heatmap with months, weekdays, and intensity legend.](images/dashboard/contributions.png)
+
+## Progress by colour
+
+The colour list shows completed pixels against each colour's total. Use **Sort by** to find the colours with the most work left, compare completion, or group free and premium colours.
+
+![The Progress by colour heading, sort control, and colour rows.](images/dashboard/colour-progress.png)
+
+## If the page does not load
+
+The dashboard's backend connection is configured by its owner. Visitors do not enter the server's read token into this page.
+
+If you see **Could not reach the template server**, ask the owner to check the backend connection and frontend read token. See [Troubleshooting](Troubleshooting#the-dashboard-says-it-cannot-reach-the-server).

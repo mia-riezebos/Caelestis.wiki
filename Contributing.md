@@ -1,34 +1,32 @@
 # Contributing
 
-Give each issue and pull request one clear job. Search existing work first. Open an issue before a
-larger change so people can agree on its behaviour and scope.
+For bugs, include steps that reproduce the problem. For a larger feature, open an issue before implementing it so its scope can be discussed.
 
-![The Caelestis issue template picker on GitHub.](images/contributing/issue-forms.png)
+[Choose an issue type](https://github.com/mia-riezebos/Caelestis/issues/new/choose).
 
-## Set up a checkout
+![The repository's issue forms.](images/contributing/issue-forms.png)
 
-Caelestis requires Node.js 22.13 or newer. Corepack installs the pnpm version pinned in the
-repository.
+## Local development
+
+Clone your fork and install the repository's pinned pnpm version. The package declares Node.js 22.13 or newer; portable builds use the version pinned in the Dockerfile.
 
 ~~~sh
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ~~~
 
-The development command starts the backend, frontend, and userscript tasks. Cloudflare credentials
-are optional for local development. Start one app when you only need one:
+The development tasks start the applications and userscript tooling. For one app:
 
 ~~~sh
 pnpm --filter @caelestis/frontend dev
 ~~~
 
-Read [Self-hosting](Self-hosting) when you need the portable server stack.
+See [the source README](https://github.com/mia-riezebos/Caelestis#development) for current development setup and [Self-hosting](Self-hosting) for the portable server.
 
-## Check your change
+## Checks
 
-Run focused tests while you work. Before opening a pull request, run the checks affected by the
-change:
+Run the focused tests for your change first. Before opening a pull request, run the applicable repository checks:
 
 ~~~sh
 pnpm lint
@@ -37,24 +35,24 @@ pnpm test
 pnpm build
 ~~~
 
-Use a real browser check for visual userscript work. Include before-and-after evidence when the
-change affects the interface.
+For userscript UI changes, test the built script on Wplace. Include screenshots or a recording of the changed behaviour.
 
 ## Release notes
 
-Run **pnpm changeset** for every atomic user-visible change. Target every affected deployable app:
-userscript, frontend, or backend. Do not target shared, UI, or wire-schema packages directly.
-Documentation, tests, and internal maintenance do not need a Changeset.
+Add one Changeset for each user-visible change:
 
-## Open a pull request
+~~~sh
+pnpm changeset
+~~~
 
-- Link the issue with **Closes #N** when the pull request completes it.
-- Use a conventional title, such as **fix(userscript): preserve template placement**.
-- Rebase on current main and leave unrelated changes out.
-- Say what was broken, what now works, and which checks you ran.
-- Allow maintainer edits when you open a pull request from a fork.
+Target the affected deployable apps: userscript, frontend, or backend. Do not target shared, UI, or wire-schema packages.
 
-By contributing, you agree to follow the
-[Code of Conduct](https://github.com/mia-riezebos/Caelestis/blob/main/CODE_OF_CONDUCT.md). Report
-vulnerabilities through the [security process](https://github.com/mia-riezebos/Caelestis/security/policy),
-not a public issue.
+Documentation-only changes do not need a Changeset.
+
+## Pull requests
+
+Keep the change focused. Explain the problem, the change, and the checks you ran. Link the issue with `Closes #N` when the pull request completes it.
+
+Use a conventional title, such as `fix(userscript): preserve template placement`. Rebase on current main and allow maintainer edits for a fork.
+
+Follow the [Code of Conduct](https://github.com/mia-riezebos/Caelestis/blob/main/CODE_OF_CONDUCT.md). Report security problems through the [security policy](https://github.com/mia-riezebos/Caelestis/security/policy), not a public issue.

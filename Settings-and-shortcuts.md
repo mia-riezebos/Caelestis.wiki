@@ -1,75 +1,65 @@
 # Settings and shortcuts
 
-Open **Settings** from the Caelestis panel. Settings stay in the browser that owns the userscript.
-Server tokens stay with their matching server connection.
+Click the gear in the Caelestis panel header to open **Settings**. These preferences and server connections belong to this browser.
+
+![The Settings gear in the panel header.](images/settings/connection-open-settings.png)
 
 ## Servers
 
-Add a server URL, then enter or update its access token. Caelestis shows whether the server is
-connected, needs a token, or cannot be reached. Disconnecting removes the local connection.
+Each server has an address and its own access token. Its status tells you whether it is connected, needs a token, or cannot be reached.
 
-An administrator token also exposes access-token management for that server. Create a labelled
-**read**, **report**, or **admin** token for a person or service, and revoke a token that should no
-longer work. The bootstrap administrator token stays in the server environment and never appears
-here.
+[Connect to a server](Connect-to-a-server) walks through adding an address and token. **Disconnect** removes this browser's connection; it does not delete the server or its templates.
 
-![The server connection section in Settings.](images/settings/server-connection.png)
-
-![An administrator server connection with access-token controls.](images/settings/access-tokens.png)
+An administrator connection also shows [access-token management](Authentication-and-tokens#create-a-token).
 
 ## Painting
 
-**Middle-click colour order** chooses whether colour navigation visits unpainted pixels first or
-mismatches first. It works inside the template at the viewport centre, then uses the nearest template
-when the centre is empty.
+**Middle-click colour order** chooses whether colour navigation visits unpainted or mismatched pixels first. It uses the template under the viewport centre, or the nearest template when the centre is empty.
 
 ## Notifications
 
-These toast choices affect messages inside Wplace:
+These switches control toast messages inside Wplace.
 
-| Setting | What it controls |
+| Setting | Messages |
 | --- | --- |
 | Template regressions | A template loses progress. |
-| Sustained griefing | Damage to a template continues. |
-| Userscript updates | A newer Caelestis version is available. |
+| Sustained griefing | Damage continues over time. |
+| Userscript updates | A newer userscript version is available. |
 | Action feedback | Routine progress and success messages. Errors and action warnings still appear. |
 
-## Contribution and painters
+## Sharing and painters
 
-| Setting | What it shares or shows |
+| Setting | Effect |
 | --- | --- |
-| Report my activity | Paint activity only where server templates cover the map, sent only to their server. |
-| Share tiles | Fetched tiles under the same coverage and server rule. |
-| Share where I am | Your viewport and drafts while this browser tab is open. Nothing is stored for later. |
-| Show other painters | The master switch for people and claims on the map. |
-| Show painters' viewports | Where painters are looking and their drafted pixels. |
-| Show region claims | Your claims and other painters' claims. Your own fill moves aside under the pointer. |
+| Report my activity | Sends paint activity within server templates to the servers providing them. |
+| Share tiles | Sends fetched canvas tiles within server templates to those servers. |
+| Share where I am | Shares your viewport and paint drafts while this tab is open. |
+| Show other painters | Shows or hides painters and claims on your map. |
+| Show painters' viewports | Shows where painters are looking and what they have drafted. |
+| Show region claims | Shows saved claim regions. Your own claim fill steps aside under the pointer. |
 
-![Contribution, presence, and claim-sharing controls in Settings.](images/settings/sharing.png)
+![The separate contribution, presence, viewport, and claim switches.](images/settings/sharing.png)
+
+Turning off **Show other painters** changes what you see. Turn off **Share where I am** to stop sharing your own viewport and drafts.
 
 ## Keyboard shortcuts
 
-Select a key control to record a new binding. Press Escape to keep the old key. Moving a key to one
-action removes it from the action that used it before. **Reset** restores the defaults.
+Press `Shift+/` to open the keyboard reference. It lists the bindings currently assigned, including any you changed. There is no reference button on the map rail.
 
-You can rebind these actions:
+![The current keyboard bindings in the reference window.](images/settings/shortcut-reference.png)
 
-- Previous and next unfinished colour.
-- Open or commit a paint draft, cancel it, jump to a selected colour, peek at the map, undo, and redo.
-- Open the panel, toggle Wplace theme, open claim mode, and show or hide other painters and claims.
-- Toggle contrast rings, selected-colour-only display, template display controls, visibility, mismatch
-  markers, and selected-colour markers.
-- Set overlay opacity to 20%, 40%, 60%, 80%, or 100%.
-- Open the keyboard shortcut reference.
+To rebind an action, open **Settings → Keyboard shortcuts** and click its key control. Press the new key or key combination. Press Escape to cancel.
 
-![Shortcut rebinding controls in Settings.](images/settings/rebinding.png)
+Assigning a key already in use removes its previous assignment. **Reset** restores the default bindings.
 
-![The shortcut reference for the current bindings.](images/settings/shortcut-reference.png)
+![Complete shortcut rows with their key controls in Settings.](images/settings/rebinding.png)
 
 ## Diagnostics
 
-**Debug logging** adds detailed console output for a bug report. **Performance profiling** measures
-Caelestis CPU, GPU, and known buffers. It adds a small cost while it is running. You can reset or
-copy the resulting profile from Settings.
+**Debug logging** adds console detail for investigating a problem. Enable it before reproducing a bug, then turn it off afterward.
 
-![Debug logging in the Diagnostics section.](images/settings/diagnostics.png)
+![The Debug logging switch under Diagnostics.](images/settings/diagnostics.png)
+
+**Performance profiling** records Caelestis CPU, GPU, and buffer measurements. While enabled, it adds measurement overhead. Its controls let you reset or copy the profile.
+
+Before sharing logs or profiles, remove tokens and private information. See [Troubleshooting](Troubleshooting#report-a-bug).

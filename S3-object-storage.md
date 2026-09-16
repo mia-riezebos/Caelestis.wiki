@@ -1,52 +1,66 @@
 # S3 object storage
 
-S3 storage is independent of the database choice. Use it with SQLite, PostgreSQL, MariaDB, or CNPG
-when artwork, tile blobs, and social images should live outside the application filesystem.
+S3 holds template artwork, tile blobs, and social images. It does not replace the relational database.
 
-## Local S3 with MinIO
+You can combine S3 with SQLite, PostgreSQL, MariaDB, or CNPG. Configure it before importing data; changing the adapter does not copy existing objects.
 
-Add `deploy/compose/s3.yaml` to any Compose database stack. It starts MinIO and creates a dedicated
-`caelestis` bucket for that stack.
+## Local MinIO
 
-| Variable | Purpose |
-| --- | --- |
-| `MINIO_ROOT_PASSWORD` | Required private MinIO password. |
-| `MINIO_ROOT_USER` | Optional MinIO username. Defaults to `caelestis`. |
+The supplied S3 Compose file starts MinIO and creates a `caelestis` bucket. Data stays in a Docker volume on this host.
 
-For PostgreSQL plus MinIO:
+Add a password to `.env`:
 
-~~~sh
-docker compose -f compose.yaml -f deploy/compose/postgres.yaml -f deploy/compose/s3.yaml \
-  up --build -d --wait
+~~~dotenv
+MINIO_ROOT_PASSWORD=replace-with-a-long-private-password
 ~~~
 
-The S3 overlay sets the bucket, endpoint, path style, and credentials for both application
-containers. Its `s3` volume contains the local MinIO data.
+Start SQLite with MinIO:
 
-## Existing S3 service
+~~~sh
+docker compose -f compose.yaml -f deploy/compose/s3.yaml up --build -d --wait
+~~~
 
-Do not add `deploy/compose/s3.yaml` when you use an existing S3-compatible provider. Create a
-dedicated bucket first, then set these values in `.env`.
+Or PostgreSQL with MinIO:
 
-| Variable | Purpose |
+~~~sh
+docker compose -f compose.yaml -f deploy/compose/postgres.yaml -f deploy/compose/s3.yaml up --build -d --wait
+~~~
+
+| Parameter | Default or purpose |
 | --- | --- |
-| `OBJECT_STORAGE=s3` | Select S3 instead of filesystem objects. |
-| `S3_BUCKET` | Existing bucket for this one Caelestis server. |
-| `S3_ENDPOINT` | Provider endpoint, including `https://` when applicable. |
-| `S3_REGION` | Signing region. |
-| `S3_FORCE_PATH_STYLE` | Set `true` only for providers that require path-style addresses. |
-| `AWS_ACCESS_KEY_ID` | S3 credential access key. |
-| `AWS_SECRET_ACCESS_KEY` | S3 credential secret. |
-| `AWS_SESSION_TOKEN` | Optional temporary-credential token. |
+| `MINIO_ROOT_USER` | `caelestis` |
+| `MINIO_ROOT_PASSWORD` | Required. Used by MinIO and the application containers in this local example. |
+| `s3` volume | MinIO's persistent data. |
+| Internal endpoint | `http://s3:9000`; not published to the host. |
 
-The server does not create external buckets. Its credentials need object get, put, delete, and
-bucket listing permissions. The provider must support conditional object creation.
+The overlay configures both application containers to use the same bucket.
 
-## Back up and update
+## External S3 provider
 
-Back up the relational database and bucket from the same point in time. A database-only restore
-does not restore template images or tile objects. See [Storage and backups](Storage-and-backups) and
-[Deployment and upgrades](Deployment-and-upgrades).
+Create a dedicated bucket and credentials with your provider. Do **not** add `deploy/compose/s3.yaml`; that file is for local MinIO.
 
-For an application in Kubernetes, configure the same S3 values through the
-[Kubernetes with Helm](Kubernetes-with-Helm) chart values and Secret.
+Set these values in `.env`:
+
+~~~dotenv
+OBJECT_STORAGE=s3
+S3_BUCKET=caelestis
+S3_ENDPOINT=https://s3.example.com
+S3_REGION=us-east-1
+S3_FORCE_PATH_STYLE=false
+AWS_ACCESS_KEY_ID=replace-with-your-access-key
+AWS_SECRET_ACCESS_KEY=replace-with-your-secret-key
+~~~
+
+Use your provider's endpoint and signing region. Set `S3_FORCE_PATH_STYLE=true` if the provider requires it. Temporary credentials can also use `AWS_SESSION_TOKEN`.
+
+The credentials need object read, write, delete, and bucket-list permissions. The provider must support conditional object creation with `If-None-Match: *`.
+
+Start your chosen database stack with its normal Compose files. Both application containers receive the S3 settings from the base file.
+
+## Backups
+
+Back up the database and bucket while application writes are stopped. Keep matching copies from the same backup window.
+
+Use one application bucket per Caelestis database. CNPG database backups belong in a separate backup location.
+
+See [Storage and backups](Storage-and-backups) and [Kubernetes with Helm](Kubernetes-with-Helm) for Kubernetes configuration.
