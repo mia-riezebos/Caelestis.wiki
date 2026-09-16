@@ -95,11 +95,12 @@ your own names and `workers.dev`, so a custom domain is not required.
 1. In Wplace, open Caelestis **Settings** and add the backend Worker's `workers.dev` origin. Do not
    add `/backend` yourself unless you are using a complete endpoint from a server owner.
 
-   ![The server address field and Add button in Caelestis Settings.](images/settings/server-connection.png)
+   ![An example workers.dev address entered beside the Add button, with both outlined in orange.](images/settings/connection-add-worker-address.png)
 
-2. Expand the new entry, paste a read or report token, and click **Update**.
+2. Expand the new entry if needed, paste a read or report token, and click **Connect**.
+   An already connected server shows **Update** instead.
 
-   ![The server token field and Update button in Caelestis Settings.](images/settings/server-connection.png)
+   ![A masked example token beside the Connect button, with both outlined in orange.](images/settings/connection-enter-token.png)
 
 3. Open the panel again. Server templates appear under the server name beside your local templates.
 

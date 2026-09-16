@@ -47,11 +47,12 @@ and filesystem storage in named Docker volumes. Start from a fork if you want to
 1. In Wplace, open Caelestis **Settings** and enter `http://localhost:3000` in the server field.
    Click **Add**. Caelestis adds `/backend` for this normal site origin.
 
-   ![The server address field and Add button in Caelestis Settings.](images/settings/server-connection.png)
+   ![The localhost:3000 address entered beside the Add button, with both outlined in orange.](images/settings/connection-add-local-address.png)
 
-2. Expand the new entry, paste a read or report token, and click **Update**.
+2. Expand the new entry if needed, paste a read or report token, and click **Connect**.
+   An already connected server shows **Update** instead.
 
-   ![The server token field and Update button in Caelestis Settings.](images/settings/server-connection.png)
+   ![A masked example token beside the Connect button, with both outlined in orange.](images/settings/connection-enter-token.png)
 
 3. Return to the panel. The server appears beside your local templates.
 

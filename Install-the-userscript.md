@@ -32,16 +32,17 @@ or claims.
 
 1. Open **Settings** in the Caelestis panel.
 
-   ![Caelestis Settings with the Servers section open.](images/settings/server-connection.png)
+   ![The Settings gear outlined in orange in the Caelestis panel header.](images/settings/connection-open-settings.png)
 
 2. Enter the server's site origin and click **Add**. For example, enter
-   `https://templates.example.org`, not a copied API path. Caelestis normally adds `/backend`.
+   `https://caelestis.mia.cx`, not a copied API path. Use your server owner's address. Caelestis normally adds `/backend`.
 
-   ![The server address field and Add button in Caelestis Settings.](images/settings/server-connection.png)
+   ![A server address entered beside the Add button, with both outlined in orange.](images/settings/connection-add-address.png)
 
-3. Expand the new server. Paste its access token if it asks for one, then click **Update**.
+3. Expand the new server if needed. Paste its access token if it asks for one, then click **Connect**.
+   An already connected server shows **Update** instead.
 
-   ![The server token field and Update button in Caelestis Settings.](images/settings/server-connection.png)
+   ![A masked example token beside the Connect button, with both outlined in orange.](images/settings/connection-enter-token.png)
 
 See [Connect to a server](Connect-to-a-server) for the same flow with more detail.
 
